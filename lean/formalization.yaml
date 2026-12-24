@@ -1,0 +1,267 @@
+version: v0.4
+project:
+  name: >-
+    Limits on van der Waals and Casimir forces between passive bodies, from the scattering formula
+  description: >-
+    The numbered results of the paper, those of Section 4 for bounded response operators and given a published
+    formula. Two bodies lie on either side of a flat gap of width d and are periodic along the gap with a common
+    period. The interaction free energy F(d) per area is defined by the scattering formula, k_B T times the sum over
+    the frequencies xi_n, with weight 1/2 for n = 0 (an integral at T = 0), of the integral over the Brillouin zone
+    with d^2q/(2 pi)^2 of Re ln det(1 - P R_1 P R_2). R_1 and R_2 are the reflection operators, P is the decay of
+    the waves across the gap, the determinant is the Fredholm determinant, and the pressure is dF/dd. The bodies
+    supply no energy, and their reflection operators have matrix elements that are measurable functions of the
+    frequency and the Bloch vector. A fluid has epsilon, mu > 0 at every xi > 0, epsilon mu measurable and above a
+    positive constant at high frequency, and epsilon mu xi^2 -> 0 for xi -> 0. For T > 0 the term n = 0 is the limit
+    of the integral over the zone for the frequency going to zero, and its existence at every distance is a
+    hypothesis. (lemma_2_1, lemma_2_1_maxwell) Lemma 2.1: at imaginary frequencies i xi, xi > 0, the reflection
+    operators are contractions of the amplitudes a_j = sqrt(Y_j) e_j, weighted with the admittances Y_j of the
+    waves, for body 1 also from Maxwell's equations for continuously differentiable fields.
+    (scattering_formula_converges, determinant_converges, ideal_values_converge) The determinants, for almost every
+    Bloch vector, and all sums and integrals at frequencies above zero converge absolutely, those for ideal mirrors
+    also at zero. (theorem_3_1, theorem_3_1_mirrors) Theorem 3.1: at every distance and temperature F lies between
+    the free energy of two ideal mirrors and that of an ideal electric and an ideal magnetic mirror. (theorem_3_2,
+    theorem_3_2_mirrors) Theorem 3.2: F is differentiable, and the attractive pressure is at most that of two ideal
+    mirrors at the same temperature. (proposition_3_3) Proposition 3.3: for finitely many waves with positive decay
+    constants and contractions R_1, R_2, at one frequency and one Bloch vector, equality holds if and only if R_1 is
+    unitary, R_2 is its inverse, and R_1 commutes with P. (theorem_3_4, theorem_3_4_mirrors, theorem_3_4_vacuum)
+    Theorem 3.4: the repulsive pressure is at most that of an electric and a magnetic mirror at the distance d/2, in
+    vacuum at T = 0 this is 14 times pi^2 hbar c/(240 d^4). (proposition_3_5, proposition_3_5_vacuum) Proposition
+    3.5: for bodies uniform along the gap the same holds at the distance d, with 7/8 in place of 14. (corollary_3_6)
+    Corollary 3.6: in a fluid with epsilon mu >= epsilon_0 mu_0 at all imaginary frequencies the values of vacuum
+    are limits too, for uniform bodies also that of Proposition 3.5. (corollary_3_7, corollary_3_7_number,
+    corollary_3_7_large_distance) Corollary 3.7: the values in vacuum at T = 0, 13.0 Pa at 100 nm, and the limits
+    for the attraction in vacuum at large distance with explicit bounds of the exponentially small terms.
+    (theorem_4_1, theorem_4_1_scattering) Theorem 4.1: in vacuum, for bounded Hermitian response operators K_1 <=
+    D_1 and 0 <= K_2 <= D_2, where D_i is the multiplication by the sum of n_s q_s^2/m_s over the charges and curl
+    curl + xi^2/c^2 + mu_0 K_i is bounded below by a positive number and has a bounded inverse, F is not below the
+    free energy of two loss-free plasmas with these densities, nor below that of two half-spaces with any upper
+    bounds of the densities, in each case if the scattering formula converges for the responses that are compared,
+    for T > 0 with the limit of frequency zero. (corollary_4_2, corollary_4_2_scattering) Corollary 4.2: for local
+    nonmagnetic bodies in vacuum with bounded, real symmetric relative permittivity tensors at least 1, larger
+    permittivities do not give a higher free energy, under the same condition. Theorem 4.1 and Corollary 4.2 have a
+    published formula of Lifshitz and Pitaevskii for the change of the free energy as a hypothesis (ChangeFormula),
+    in the wider form for bounded response operators that the paper uses. The two forms for the scattering formula
+    of passive bodies (theorem_4_1_scattering, corollary_4_2_scattering) also have step 1 of the proof in the paper
+    as a hypothesis (Represents): the logarithm in the scattering formula is a function of the two responses.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, quant-ph, cond-mat.other]
+  msc2020: [81T55, 78A45, 82B10, 15A45]
+sources:
+- title: "No Passive Material or Surface Texture Beats Perfect Mirrors for Casimir Attraction Across a Flat Gap"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25598013
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25598013
+  relationship: formalizes
+  note: >-
+    Preprint, version 1 (10.5281/zenodo.25598014). 10.5281/zenodo.25598013 is the concept DOI for all versions. The
+    numbers of the compared statements are those of version 1.
+- title: "Statistical Physics, Part 2"
+  authors: [E. M. Lifshitz, L. P. Pitaevskii]
+  type: book
+  relationship: other
+  note: >-
+    Pergamon, Oxford 1980, section 80. The formula for the change of the free energy with the response is the
+    hypothesis ChangeFormula of theorem_4_1, theorem_4_1_scattering, corollary_4_2 and corollary_4_2_scattering, for
+    two bodies on either side of the gap and operators bounded below by positive numbers. It is quoted by O. Kenneth
+    and I. Klich, Phys. Rev. Lett. 97, 160401 (2006), eq. 12. The source states the formula for a dielectric
+    function and for the whole free energy. ChangeFormula has the wider form that the paper needs, for bounded
+    response operators, which may be nonlocal, and for the part that depends on both bodies.
+- title: "The Casimir effect within scattering theory"
+  authors: [Astrid Lambrecht, Paulo A. Maia Neto, Serge Reynaud]
+  id: 10.1088/1367-2630/8/10/243
+  type: paper
+  location: https://doi.org/10.1088/1367-2630/8/10/243
+  relationship: background
+  note: >-
+    New J. Phys. 8, 243 (2006), eq. 28. The scattering formula, which defines the free energy here.
+- title: "Scattering theory approach to electrodynamic Casimir forces"
+  authors: [S. J. Rahi, T. Emig, N. Graham, R. L. Jaffe, M. Kardar]
+  id: 10.1103/PhysRevD.80.085021
+  type: paper
+  location: https://doi.org/10.1103/PhysRevD.80.085021
+  relationship: background
+  note: >-
+    Phys. Rev. D 80, 085021 (2009), eq. V.16. The scattering formula, also for a fluid between the bodies.
+- title: "Equilibrium forces on nonreciprocal materials"
+  authors: [D. Gelbwaser-Klimovsky, N. Graham, M. Kardar, M. Krüger]
+  id: 10.1103/PhysRevB.106.115106
+  type: paper
+  location: https://doi.org/10.1103/PhysRevB.106.115106
+  relationship: background
+  note: >-
+    Phys. Rev. B 106, 115106 (2022), eq. 8. The scattering formula for nonreciprocal bodies.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Limits on van der Waals and Casimir forces between passive bodies, from the scattering formula
+  abstract: >-
+    Machine-checked proofs of the numbered results of the source paper: Lemma 2.1, Theorems 3.1, 3.2, 3.4 and 4.1,
+    Propositions 3.3 and 3.5 and Corollaries 3.6, 3.7 and 4.2, those of Section 4 for bounded response operators and
+    given a published formula. Two periodic bodies that supply no energy lie on either side of a flat gap, in vacuum
+    or in a uniform fluid, and their interaction free energy is given by the scattering formula. For temperatures
+    above zero the limit that defines the term of zero frequency exists by hypothesis. The attractive pressure is at
+    most that of two ideal mirrors at the same temperature and distance, and the free energy lies between that of
+    two ideal mirrors and that of an electric and a magnetic mirror. The repulsive pressure has the value of an
+    electric and a magnetic mirror at half the distance as a limit, and for bodies uniform along the gap that at the
+    same distance. In vacuum, given a published formula for the change of the free energy, the densities of charges
+    limit the free energy of bodies whose bounded response operators obey the sum rule and the bounds of (H5), one
+    of them positive, and for local nonmagnetic bodies with bounded, real symmetric permittivities at least that of
+    vacuum a filled surface texture does not raise it.
+status:
+  scope: >-
+    The 23 compared theorems state the numbered results of the paper, Theorem 4.1 and Corollary 4.2 with the
+    restrictions named below, the values for ideal mirrors, the convergence of the scattering formula, and Lemma 2.1
+    for body 1 also from Maxwell's equations. The scattering formula is the definition of the free energy, it is not
+    derived. For T > 0 the existence of the limit of frequency zero at every distance is a hypothesis. Theorem 4.1
+    and Corollary 4.2 are conditional on the formula of Lifshitz and Pitaevskii for the change of the free energy
+    (ChangeFormula), and theorem_4_1_scattering and corollary_4_2_scattering also on the identity between the
+    logarithm in the scattering formula and the four determinants of the paper (Represents). They are stated for
+    bounded response operators and for responses for which the scattering formula converges. Not formalized are: the
+    derivation of the scattering formula; Lemma 2.1 from Maxwell's equations for body 2, the mirror image, and for
+    fields that are not continuously differentiable, and the waves in the gap; that the derivatives for finitely
+    many waves converge; bodies without a common period and bodies that touch the planes of the gap; that the
+    determinants for q and -q are complex conjugates; that bodies with a translation symmetry do not connect waves
+    with different G; the Kramers-Kronig relation; the sum rule, which is a hypothesis; the properties of curl curl
+    + xi^2/c^2 on Bloch waves and the determinants of step 1 of Theorem 4.1; the remarks on normalization, real
+    frequencies, mirrors that turn the polarization and magnetic bodies; the example with a mass, sound, and that
+    contractions alone do not give (3.4); and the data on real materials in Section 5, in the appendix, in the
+    introduction and in the abstract. CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The Fredholm determinant is the sum over finite sets of waves of the principal minors with alternating signs,
+    and Re ln det is the logarithm of its modulus. The amplitudes are elements of l^2 over the waves, and the matrix
+    elements of the reflection operators are measurable functions of the frequency and the Bloch vector. Theorem 3.2
+    also proves that the free energy is differentiable. In Corollary 3.7 the exponentially small terms have explicit
+    bounds. In Theorem 4.1 any upper bounds of the densities take the place of the largest densities. The operator
+    curl curl + xi^2/c^2 enters by its properties: symmetric, at least xi^2/c^2, and onto. Several proofs take
+    another route than the printed ones, WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: CasimirCeiling
+  statements:
+  - source: "Lemma 2.1, Section 2. For a body with Re <e, h> >= 0 on the plane that bounds the gap, at every xi > 0."
+    lean: CasimirCeiling.lemma_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 2.1, Section 2, from Maxwell's equations and Re int (E* D + H* B) >= 0. For continuously differentiable, square integrable Bloch waves that vanish for z -> -infinity, a bounded period cell, xi > 0, and an orthonormal family of waves in the gap with positive admittances."
+    lean: CasimirCeiling.lemma_2_1_maxwell
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 2, Limits (a) and (b): convergence. For passive bodies and d > 0."
+    lean: CasimirCeiling.scattering_formula_converges
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 2, Limits (a): the determinant. For passive bodies, xi > 0, d > 0 and almost every Bloch vector."
+    lean: CasimirCeiling.determinant_converges
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 2, Limits (b): the sums and integrals for ideal mirrors converge. For d > 0 and the four functions of the decay constant in (3.1) to (3.4)."
+    lean: CasimirCeiling.ideal_values_converge
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, Section 3. For T >= 0 and d > 0. For T > 0 the limit xi -> 0 that defines the term n = 0 exists at every distance by hypothesis."
+    lean: CasimirCeiling.theorem_3_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, Section 3, last sentence. The free energies of ideal mirrors, R = -1 or R = 1."
+    lean: CasimirCeiling.theorem_3_1_mirrors
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.2, Section 3, with the existence of the derivative. For T >= 0 and d > 0. For T > 0 the limit xi -> 0 exists at every distance by hypothesis."
+    lean: CasimirCeiling.theorem_3_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.2, Section 3, last words. The pressure between two ideal mirrors of the same kind."
+    lean: CasimirCeiling.theorem_3_2_mirrors
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.3, Section 3. For finitely many waves with positive decay constants, contractions R_1, R_2 and d > 0."
+    lean: CasimirCeiling.proposition_3_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.4, Section 3. For T >= 0 and d > 0. For T > 0 the limit xi -> 0 exists at every distance by hypothesis."
+    lean: CasimirCeiling.theorem_3_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.4, Section 3. The repulsive pressure between an ideal electric and an ideal magnetic mirror at a distance d > 0."
+    lean: CasimirCeiling.theorem_3_4_mirrors
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.4, Section 3, the factor 14. In vacuum at T = 0."
+    lean: CasimirCeiling.theorem_3_4_vacuum
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.5, Section 3. For bodies that do not connect waves with different G, T >= 0 and d > 0. For T > 0 the limit xi -> 0 exists at every distance by hypothesis."
+    lean: CasimirCeiling.proposition_3_5
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.5, Section 3, the factor 7/8. In vacuum at T = 0."
+    lean: CasimirCeiling.proposition_3_5_vacuum
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3.6, Section 3. For epsilon mu >= epsilon_0 mu_0 at every xi > 0, T >= 0 and d > 0, the last part for uniform bodies. For T > 0 the limit xi -> 0 exists at every distance by hypothesis."
+    lean: CasimirCeiling.corollary_3_6
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3.7, Section 3, at T = 0 for an empty gap."
+    lean: CasimirCeiling.corollary_3_7
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3.7, Section 3, the number 13.0 Pa at 100 nm, within 0.05."
+    lean: CasimirCeiling.corollary_3_7_number
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3.7, Section 3, at large distance. For an empty gap and x = 4 pi k_B T d/(hbar c) >= 1, with explicit bounds of the exponentially small terms, if the limit xi -> 0 exists at every distance."
+    lean: CasimirCeiling.corollary_3_7_large_distance
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.1, Section 4, given the formula of Lifshitz and Pitaevskii for the change of the free energy as the hypothesis ChangeFormula. For bounded response operators K_1 <= D_1, 0 <= K_2 <= D_2 with (H5), in z < 0 and z > d. The scattering formula converges by hypothesis for the responses that are compared, for T > 0 with the limit xi -> 0."
+    lean: CasimirCeiling.theorem_4_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.1, Section 4, for passive bodies in the scattering formula, given ChangeFormula and the identity of step 1 for the logarithm (Represents). For bounded response operators with (H5). For T > 0 the limits xi -> 0 exist at every distance by hypothesis."
+    lean: CasimirCeiling.theorem_4_1_scattering
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 4.2, Section 4, given ChangeFormula. For local nonmagnetic bodies in z < 0 and z > d with bounded, real symmetric tensors 1 <= epsilon_i <= epsilon_i'. The scattering formula converges for these responses by hypothesis, for T > 0 with the limit xi -> 0."
+    lean: CasimirCeiling.corollary_4_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 4.2, Section 4, for passive bodies in the scattering formula, given ChangeFormula and the identity of step 1 for the logarithm (Represents). For bounded real symmetric tensors 1 <= epsilon_i <= epsilon_i'. For T > 0 the limits xi -> 0 exist at every distance by hypothesis."
+    lean: CasimirCeiling.corollary_4_2_scattering
+    module: RegistryChallenge
+    status: proved

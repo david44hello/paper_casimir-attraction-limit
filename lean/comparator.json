@@ -1,0 +1,36 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CasimirCeiling.lemma_2_1",
+    "CasimirCeiling.lemma_2_1_maxwell",
+    "CasimirCeiling.scattering_formula_converges",
+    "CasimirCeiling.determinant_converges",
+    "CasimirCeiling.ideal_values_converge",
+    "CasimirCeiling.theorem_3_1",
+    "CasimirCeiling.theorem_3_1_mirrors",
+    "CasimirCeiling.theorem_3_2",
+    "CasimirCeiling.theorem_3_2_mirrors",
+    "CasimirCeiling.proposition_3_3",
+    "CasimirCeiling.theorem_3_4",
+    "CasimirCeiling.theorem_3_4_mirrors",
+    "CasimirCeiling.theorem_3_4_vacuum",
+    "CasimirCeiling.proposition_3_5",
+    "CasimirCeiling.proposition_3_5_vacuum",
+    "CasimirCeiling.corollary_3_6",
+    "CasimirCeiling.corollary_3_7",
+    "CasimirCeiling.corollary_3_7_number",
+    "CasimirCeiling.corollary_3_7_large_distance",
+    "CasimirCeiling.theorem_4_1",
+    "CasimirCeiling.theorem_4_1_scattering",
+    "CasimirCeiling.corollary_4_2",
+    "CasimirCeiling.corollary_4_2_scattering"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
