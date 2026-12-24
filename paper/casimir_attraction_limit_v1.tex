@@ -1,0 +1,532 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={No Passive Material or Surface Texture Beats Perfect Mirrors for Casimir Attraction Across a Flat Gap},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\kB}{k_{\mathrm B}}
+
+\title[An exact limit on van der Waals and Casimir forces]{No Passive Material or Surface Texture Beats Perfect Mirrors for Casimir Attraction Across a Flat Gap}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81T55; Secondary 78A45, 82B10, 15A45}
+\keywords{Casimir effect, van der Waals forces, Lifshitz theory, scattering formula, passivity, fundamental limits, Casimir repulsion, chiral metamaterials, gratings}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25598014}{December 24, 2026, 11:30 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PZWXX.DVBCK}{mathpreprints.org/PZWXX.DVBCK}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Neutral bodies as a rule attract each other at small distances. These van der Waals and Casimir forces make powders clump and colloids clot, hold layered crystals together and let the parts of small machines stick. How strong can a clever choice of material and structure make them? For extended bodies general limits were known only between flat, layered ones. We prove that two extended bodies on either side of a flat gap, whatever their material, shape and surface texture, never attract each other more strongly than two ideal mirrors under the same conditions, the case that Casimir solved in 1948 for zero temperature. The limit holds for the mean pressure and for the energy per area of the gap, at every distance and temperature, in vacuum and in uniform fluids, and covers magnetic, chiral and nonreciprocal materials. It assumes thermal equilibrium, the standard scattering theory of these forces for bodies that respond linearly and supply no energy, and a period along the gap, which may be as large as one likes; bodies without a period are covered where the limit of periodic ones exists. Repulsion, long sought with such materials, is limited as well: in vacuum at zero temperature its energy is at most 7/8 of Casimir's value, and its pressure at most 14 times his. For local, reciprocal, nonmagnetic materials in vacuum, with a permittivity at imaginary frequencies not below that of vacuum, we also prove that no surface texture has a larger binding energy than the flat, filled body, and, with the sum rule for oscillator strengths, that the densities of electrons and nuclei limit this energy. Measured pressures show how little room is left: at 200 nanometres gold surfaces already reach 63 percent of the limit, so no other material or structure can attract there more than about 1.6 times as strongly. At 10 nanometres theory leaves room for a factor of about eight.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PZWXX.DVBCK}{mathpreprints.org/PZWXX.DVBCK} and \href{https://github.com/david44hello/paper_casimir-attraction-limit/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 11:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25598014}{doi:10.5281/zenodo.25598014} (latest \href{https://doi.org/10.5281/zenodo.25598013}{25598013}) \textperiodcentered{} \href{https://github.com/david44hello/paper_casimir-attraction-limit/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+Neutral bodies exert forces on each other because the electromagnetic field between them fluctuates. As a rule they attract. At distances of a few nanometres the attraction is called the van der Waals force, at larger distances the Casimir force; one theory covers both \cite{Lifshitz1956,DLP1961}. Casimir found the force between two ideal mirrors at zero temperature \cite{Casimir1948}. At the distance $d$ they attract each other with the pressure
+\begin{equation}
+  p_{\mathrm C}(d)=\frac{\pi^2\hbar c}{240\,d^4},
+  \label{eq:casimir}
+\end{equation}
+which is 13~Pa at 100~nm, 0.13~MPa at 10~nm and 1.3~GPa at 1~nm. The materials that we know attract less strongly than ideal mirrors at the same temperature. Which materials and which surfaces attract most strongly, and which might even repel each other, has been studied for decades, with metals, magnetic materials, layered and structured surfaces, chiral media and media with broken time-reversal symmetry \cite{Boyer1974,Kenneth2002,Intravaia2013,Zhao2009,GelbwaserKlimovsky2022,Grushin2026}. Structure matters: a metal surface with narrow grooves can attract far less strongly than simple estimates say \cite{Intravaia2013}. Could another structure attract far more?
+
+\medskip
+\noindent\textbf{The limit.} We prove that it cannot exceed the value of ideal mirrors. Let one body lie below a flat gap of width $d$ and the other above it. Both extend along the gap. We describe them as periodic in these directions, with a common period that may be as large as one likes; bodies without a period are covered where their energy and pressure are limits of periodic ones. Within a period each may have any shape and surface texture on its side of the gap, and may consist of any material that responds linearly to the field and does not supply energy. The bodies are rigid, and their response does not depend on the distance. Let everything be in equilibrium at the temperature $T$. Then the attractive pressure $p$ and the interaction free energy $\mathcal F$, both per area of the gap and so averaged over a whole period, obey
+\begin{equation}
+  p(d)\le p_{\mathrm{ideal}}(d,T),\qquad
+  -\mathcal F_{\mathrm{ideal}}(d,T)\le \mathcal F(d)\le \mathcal F_{\mathrm{mixed}}(d,T),
+  \label{eq:main}
+\end{equation}
+where $p_{\mathrm{ideal}}>0$ is the pressure and $-\mathcal F_{\mathrm{ideal}}<0$ the free energy of two ideal mirrors, and $\mathcal F_{\mathrm{mixed}}>0$ the free energy of an ideal electric mirror that faces an ideal magnetic one, all at the temperature $T$. In vacuum at $T=0$ these are \eqref{eq:casimir}, $\mathcal F_{\mathrm{ideal}}=\pi^2\hbar c/(720\,d^3)$, and $\mathcal F_{\mathrm{mixed}}=\frac78\mathcal F_{\mathrm{ideal}}$, the value found by Boyer \cite{Boyer1974}. The limits are sharp: ideal mirrors, which are limiting cases of passive bodies, reach them. If a fluid fills the gap, the same limits hold with ideal mirrors in the fluid. They then hold with the values of vacuum as well, if the fluid is not magnetic and its permittivity at imaginary frequencies is not below that of vacuum, as in ordinary liquids and gases (Corollary~\ref{cor:fluid}).
+
+\medskip
+\noindent\textbf{Why it is true.} The field in the gap is a sum of waves. At the imaginary frequencies that enter in equilibrium, a wave with the decay constant $\kappa$ loses the factor $e^{-\kappa d}$ on its way across the gap. A body that supplies no energy cannot return more than it receives. At real frequencies this rule fails for waves that decay away from the surface, but at imaginary frequencies it holds for all of them: the reflection operator of each body is a contraction (Lemma~\ref{lem:contraction}). The energy is a sum over closed round trips of waves between the bodies. Whatever mixture of waves a textured surface makes, the sum over the trips is largest when each wave returns to itself with full strength, as between ideal mirrors.
+
+The pressure needs more. It is the derivative of the energy, and a limit on a function does not limit its derivative. Indeed, mixing of waves can raise individual contributions to the pressure. We show that the total cannot rise. It is enough to consider bodies that reflect every wave completely. The difference between the pressure of ideal mirrors and that of two such bodies can be written as a sum of products of the form $(w_a-w_b)(\Theta_a-\Theta_b)$ with positive weights, in which $w$ is an increasing function of $\Theta$ (Theorem~\ref{thm:pressure}). For repulsion this argument fails, and the limit that we prove is weaker. At $T=0$ in vacuum the repulsive pressure is at most $14\,p_{\mathrm C}(d)$ for bodies of any shape (Theorem~\ref{thm:repulsion}), and at most $\frac78p_{\mathrm C}(d)$ for bodies that are uniform along the gap (Proposition~\ref{prop:uniform}).
+
+\medskip
+\noindent\textbf{What follows.}
+\begin{enumerate}[label=(\alph*),nosep]
+\item No choice of material or structure can make surfaces that are separated by a flat gap stick more strongly, through these forces, than \eqref{eq:main} allows. The ratio of a measured force to the limit says how much room is left for improvement (Section~\ref{sec:matter}).
+\item Mixing of polarizations, broken time-reversal symmetry and magnetism, which have been proposed as ways to repulsion \cite{Kenneth2002,Zhao2009,Grushin2026}, cannot give a repulsion energy above $\mathcal F_{\mathrm{mixed}}$, in vacuum at $T=0$ above $\frac78$ of Casimir's value.
+\item In vacuum the sum rule for the oscillator strengths, an additional hypothesis, gives a second limit. The binding energy of two bodies is at most that of two half-spaces of a loss-free plasma with the largest densities of electrons and nuclei found in the bodies, if time-reversal symmetry holds and the response of at least one of the bodies has the sign that excludes paramagnetism, as stated in Theorem~\ref{thm:density}. At short distances this limit is the stronger one (Section~\ref{sec:density}, Table~\ref{tab:density}).
+\item In vacuum, if both bodies consist of local materials that are not magnetic, have time-reversal symmetry and have a permittivity at imaginary frequencies that is nowhere below that of vacuum, a body with a textured surface never has a larger binding energy than the flat body that is obtained by filling the texture up to the edge of the gap with a material of nowhere smaller permittivity (Section~\ref{sec:density}).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{What is old and what is new.} For a scalar field in one dimension Lambrecht, Jaekel and Reynaud used causality and passivity to show that the force between two mirrors never exceeds that between perfect mirrors \cite{Lambrecht1997}. Henkel and Joulain proved both limits for the pressure, with the factor $\frac78$ for repulsion, between plates made of layers of any passive dielectric or magnetic materials; for homogeneous plates of given materials they also give a stricter limit at short distance \cite{HenkelJoulain2005}. There the waves do not mix, and each of them can be treated by itself. For a small polarizable particle near a body of any shape made of one uniform isotropic material, limits were found by Venkataram, Molesky, Chao and Rodriguez \cite{Venkataram2020}, and for the torque on an anisotropic particle near such a body by Strekha, Kr\"uger and Rodriguez \cite{Strekha2024}. For two-dimensional plates at long distance Grushin derived limits on strength and sign of the force from the quantum geometry of their electrons \cite{Grushin2026}. Kenneth and Klich proved that a nonmagnetic body and its mirror image always attract each other \cite{KennethKlich2006}. That the energy falls when a permittivity is raised follows in two lines from the known formula for the change of the free energy \cite{LifshitzPitaevskii1980}; we use it for (c) and (d). For nonmagnetic bodies with time-reversal symmetry and a permittivity at imaginary frequencies not below that of vacuum it also gives the limit of the energy, though not that of the pressure. For layered crystals Moazzami Gudarzi and Aboutalebi used causality and the sum rule to relate the Hamaker constant to the density of the valence electrons and the band gap \cite{MoazzamiGudarzi2022}. We have not found the limits \eqref{eq:main} for structured or nonreciprocal bodies, the limit by the density of electrons for bodies of any shape, or the argument that gives the limit of the pressure, in the literature.
+
+
+\section{Setting}\label{sec:setting}
+
+Body~1 lies in the half-space $z<0$, body~2 in $z>d$. The flat gap $0<z<d$ is empty or filled with a fluid. We use the following hypotheses.
+
+\begin{enumerate}
+\item[(H1)] \emph{Equilibrium.} Bodies, fluid and field are in thermal equilibrium at one temperature $T$. For $T=0$ the sums over $n$ below become integrals.
+\item[(H2)] \emph{Linear, causal, passive response.} Everything in $z<0$ counts as body~1, also what fills its grooves, and everything in $z>d$ as body~2. At the frequencies $\omega=i\xi$, $\xi>0$, the fields in a body obey $(D,B)=\mathcal M(i\xi)\,(E,H)$ with a linear operator $\mathcal M(i\xi)$ that maps real fields to real fields. Up to any time, the body has not given out more energy than it has taken in. For real fields that solve Maxwell's equations in the body and grow as $F(x)\,e^{\xi t}$, $F=(E,H)$, the work done up to the time $t$ is
+ $\int_{-\infty}^t\!\mathrm dt'\!\int(E\cdot\dot D+H\cdot\dot B)=\frac12e^{2\xi t}\langle F,\mathcal M(i\xi)F\rangle$. So $\operatorname{Re}\langle F,\mathcal M(i\xi)F\rangle\ge0$ for these fields, and also for complex ones, whose real and imaginary parts are such fields. This is all that we use. For Bloch waves we average the work over many cells. The real and the imaginary part of $F$ together then give a positive multiple of $\operatorname{Re}\langle F,\mathcal M(i\xi)F\rangle$, where $\langle\cdot,\cdot\rangle$ is the integral over one period cell.
+ The response may be nonlocal within the body, anisotropic, magnetic, chiral or nonreciprocal. Conduction currents are part of $D$.
+\item[(H3)] \emph{Gap.} The fluid is homogeneous, isotropic and local, with $\varepsilon(i\xi)>0$ and $\mu(i\xi)>0$. At high frequency $\varepsilon\mu$ stays above a positive constant, so that the sums over $n$ converge, and $\varepsilon\mu\,\xi^2\to0$ for $\xi\to0$. For vacuum $\varepsilon=\varepsilon_0$, $\mu=\mu_0$.
+\item[(H4)] \emph{Scattering formula} \cite[eq.~28]{LambrechtMaiaNeto2006}, \cite[eq.~V.16, also for a fluid between the bodies]{Rahi2009}, \cite[eq.~8, for nonreciprocal bodies]{GelbwaserKlimovsky2022}. The bodies are periodic along the gap with a common lattice. Its cell may be as large as one likes. A finite sample is covered only in this way: repeat it with a period larger than itself. Energy and pressure are then those of the repeated arrangement, per area of its cell, not those of the single sample. $\mathcal B$ is the Brillouin zone of the lattice, and the waves in the gap with the Bloch vector $\mathbf q$ have the wave vectors $\mathbf q+\mathbf G$ with $\mathbf G$ in the reciprocal lattice. The interaction free energy per area is
+\begin{equation}
+ \mathcal F(d)=k_{\mathrm B}T\sum_{n\ge0}{}^{'}\int_{\mathcal B}\!\frac{\mathrm d^2q}{(2\pi)^2}\operatorname{Re}\ln\det\bigl(1-PR_1PR_2\bigr),\qquad \xi_n=2\pi n k_{\mathrm B}T/\hbar ,
+ \label{eq:scatt}
+\end{equation}
+where the prime gives $n=0$ the weight $\tfrac12$, and the term $n=0$ is the limit $\xi\to0^+$ of the integral over $\mathbf q$.
+\end{enumerate}
+
+Here $j=(\mathbf G,\text{polarization})$ labels the waves in the gap at fixed $\mathbf q$, $\kappa_j=\sqrt{k^2+\varepsilon\mu\,\xi^2}$ with $k=|\mathbf q+\mathbf G|$, $P=\operatorname{diag}(e^{-\kappa_jd})$, and $R_1$, $R_2$ are the reflection operators of the bodies at $\mathbf q$ and $\xi$, in the normalization of Lemma~\ref{lem:contraction}.
+The bodies are rigid and their response does not depend on $d$, so $R_1$ and $R_2$ do not depend on $d$. The attractive pressure is $p(d)=\partial\mathcal F/\partial d$, the force per area averaged over a period cell; the stress at a single point is not limited here. Ideal mirrors have $PR_1PR_2=P^2$. For them the zone and the sum over $\mathbf G$ make up the whole plane: for every function $g$,
+\begin{equation}
+ \int_{\mathcal B}\!\frac{\mathrm d^2q}{(2\pi)^2}\sum_jg(\kappa_j)=2\int\!\frac{\mathrm d^2k}{(2\pi)^2}\,g(\kappa)=\frac1{\pi}\int_{\kappa_0}^\infty g(\kappa)\,\kappa\,\mathrm d\kappa ,\qquad \kappa_0=\sqrt{\varepsilon\mu}\,\xi .
+ \label{eq:measure}
+\end{equation}
+
+\medskip
+\noindent\textbf{Limits.} (a) All statements are proved at fixed $\mathbf q$ and $\xi>0$ for finitely many waves. The matrix $P$ is of trace class, and a compression of a contraction is a contraction, so they pass to the limit of all waves; the derivative converges too, because $\kappa P$ is of trace class.
+(b) They then hold for the integral over $\mathbf q$ at every $\xi>0$. The term $n=0$ is a limit of such integrals and obeys them too; the integrals for ideal mirrors stay finite for $\xi\to0$, because the logarithmic singularity at $k=0$ can be integrated. Sums, integrals and the limit $\xi\to0^+$ may be differentiated term by term with respect to $d$: $\ln\det(1-PR_1PR_2)$ is a holomorphic function of $d$ for $\operatorname{Re}d>0$, and by step~1 of Theorem~\ref{thm:energy} its modulus is at most $-\ln\det(1-P^2)$ at the distance $\operatorname{Re}d$, which can be summed and integrated. By Vitali's theorem the derivatives then converge as well. For nonreciprocal bodies the integral over $\mathbf q$ is real by (e), so the argument applies to the holomorphic integral itself.
+(c) For bodies without a period, or with different periods, energy and pressure are understood as limits of periodic ones, wherever these exist.
+(d) If a body touches the plane $z=0$ or $z=d$, apply the theorems with planes at a distance $\delta$ from the bodies and let $\delta\to0$; the ideal values are continuous in $d$.
+(e) For nonreciprocal bodies the determinants for $\mathbf q$ and $-\mathbf q$ are complex conjugates, because the response is real in time. This is why only the real part appears in \eqref{eq:scatt}.
+
+\begin{lemma}\label{lem:contraction}
+Under (H2)--(H4), $\|R_1\|\le1$ and $\|R_2\|\le1$ at every $\xi>0$.
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item With the time factor $e^{\xi t}$, Maxwell's equations are $\nabla\times E=-\xi B$ and $\nabla\times H=\xi D$. So $\nabla\cdot(E\times H^*)=-\xi\,(H^*\!\cdot B+E\cdot D^*)$.
+\item Put $e=E_\parallel$ and $h=\hat z\times H$ on the plane $z=0$. Then $(E\times H^*)_z=-e\cdot h^*$. Integrate step~1 over $z<0$ and one period cell. The fluxes through opposite sides of the cell cancel, and the fields vanish for $z\to-\infty$, because the wave comes from the gap. So only the plane $z=0$ contributes. The real part of $H^*\!\cdot B+E\cdot D^*$, integrated over $z<0$ and the cell, is $\operatorname{Re}\langle F,\mathcal M F\rangle$, so by (H2) $\operatorname{Re}\langle e,h\rangle\ge0$.
+\item In the gap, a wave that falls on body~1 varies as $e^{\kappa z}$ and has $h=Y_0e$. The reflected wave varies as $e^{-\kappa z}$ and has $h=-Y_0e$. $Y_0$ is diagonal and positive, with entries $\kappa/(\mu\xi)$ (TE) and $\varepsilon\xi/\kappa$ (TM).
+\item Let $a=Y_0^{1/2}e_{\mathrm{in}}$, $b=Y_0^{1/2}e_{\mathrm{refl}}$, and define $R_1$ by $b=R_1a$. Then $\operatorname{Re}\langle e,h\rangle=\operatorname{Re}\langle a+b,a-b\rangle=\|a\|^2-\|b\|^2$. By step~2, $\|b\|\le\|a\|$. So $a$ determines $b$; that every $a$ has a reflected wave is part of the scattering description (H4). For body~2 the proof is the same with the normal reversed. \qedhere
+\end{enumerate}
+\end{proof}
+The matrix $P$ commutes with $Y_0$, so the determinant in \eqref{eq:scatt} is the same in this normalization as in any other. This holds for infinitely many waves too, because $P^{1/2}Y_0^{\pm1/2}$ is bounded.
+At real frequencies the lemma is false for evanescent waves, for which $Y_0$ is not real.
+
+\section{Limits on energy and pressure}\label{sec:limits}
+
+\begin{theorem}[Energy]\label{thm:energy}
+Under (H1)--(H4), at every distance and temperature,
+\begin{equation}
+ k_{\mathrm B}T\sum_n{}^{'}\int_{\mathcal B}\!\frac{\mathrm d^2q}{(2\pi)^2}\sum_j\ln\bigl(1-e^{-2\kappa_jd}\bigr)\ \le\ \mathcal F(d)\ \le\ k_{\mathrm B}T\sum_n{}^{'}\int_{\mathcal B}\!\frac{\mathrm d^2q}{(2\pi)^2}\sum_j\ln\bigl(1+e^{-2\kappa_jd}\bigr).
+ \label{eq:energy}
+\end{equation}
+The left side is the energy of two ideal mirrors, the right side that of an ideal electric and an ideal magnetic mirror.
+\end{theorem}
+\begin{proof}
+Let $M=PR_1PR_2$ at one $\xi$ and $\mathbf q$.
+\begin{enumerate}
+\item \emph{Attraction.} $\|M\|<1$, so $-\ln\det(1-M)=\sum_{m\ge1}\frac1m\Tr M^m$. The product $M^m$ contains $2m$ factors $P$, separated by contractions. H\"older's inequality for traces gives $|\Tr M^m|\le\Tr P^{2m}$.
+\item Hence $-\operatorname{Re}\ln\det(1-M)\le\sum_m\frac1m\Tr P^{2m}=-\ln\det(1-P^2)$.
+\item \emph{Repulsion.} $\det(1-M)=\sum_r(-1)^r\Tr\Lambda^rM$ with the exterior powers \[\Lambda^rM=\Lambda^rP\;\Lambda^rR_1\;\Lambda^rP\;\Lambda^rR_2,\] in which $\Lambda^rR_1$ and $\Lambda^rR_2$ are contractions.
+\item By the Cauchy--Schwarz inequality for traces, $|\Tr\Lambda^rM|\le\Tr(\Lambda^rP)^2=\Tr\Lambda^r(P^2)$. Hence $|\det(1-M)|\le\sum_r\Tr\Lambda^r(P^2)=\det(1+P^2)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{theorem}[Attractive pressure]\label{thm:pressure}
+Under (H1)--(H4), at every distance, temperature and lateral position of the bodies,
+\begin{equation}
+ p(d)\ \le\ k_{\mathrm B}T\sum_n{}^{'}\int_{\mathcal B}\!\frac{\mathrm d^2q}{(2\pi)^2}\sum_j\frac{2\kappa_j}{e^{2\kappa_jd}-1}\,,
+ \label{eq:pressure}
+\end{equation}
+the pressure between two ideal mirrors.
+\end{theorem}
+\begin{proof}
+Fix $\xi$, $\mathbf q$ and $N$ waves. Let $f=\frac{\partial}{\partial d}\operatorname{Re}\ln\det(1-PR_1PR_2)$ and $f_0=\frac{\partial}{\partial d}\ln\det(1-P^2)$, which is the sum over $j$ in \eqref{eq:pressure}. We show $f\le f_0$.
+\begin{enumerate}
+\item \emph{Unitary operators suffice.} Write $R_1=U\operatorname{diag}(s_j)V$ with $U,V$ unitary and $0\le s_j\le1$. As a function of one complex variable $s_j$ in an open neighbourhood of the closed unit disk, the others fixed, $f$ is the real part of a holomorphic function, because $\|P\|<1$ keeps the determinant from zero there. So $f$ does not decrease when $s_j$ is moved to a suitable point of the unit circle. Do this for each $j$, then for $R_2$. From now on $R_1$, $R_2$ are unitary.
+\item \emph{Two copies.} On $\mathbb C^{2N}$ let $\hat P=\operatorname{diag}(P,P)$ and $W=\begin{pmatrix}0&R_1\\R_2&0\end{pmatrix}$, which is unitary. Then $\det(1-W\hat P)=\det(1+W\hat P)=\det(1-PR_1PR_2)$.
+\item \emph{Separation of the distance.} Let $X=1+W$, $Y=1-W$ and $t=(1-\hat P)(1+\hat P)^{-1}=\operatorname{diag}\tanh(\kappa_jd/2)$. Then
+ \[1-W\hat P=\tfrac12\,(Xt+Y)(1+\hat P),\qquad 1+W\hat P=\tfrac12\,(X+Yt)(1+\hat P).\]
+ Since $W$ is unitary, $XY^\dagger+YX^\dagger=0$ and $XX^\dagger+YY^\dagger=4$.
+\item \emph{A sum of positive weights.} Put $t=e^{-2\theta}$ with $\theta>0$ and $\Theta=(-\theta,\theta)$, a field on the $4N$ columns of the matrix $(X\,|\,Y)$. By step~3 and the Cauchy--Binet formula,
+ \[\frac{|\det(Xt+Y)|^2}{\det t}=\det\bigl(XtX^\dagger+Yt^{-1}Y^\dagger\bigr)=Z(\Theta):=\sum_{S}\bigl|\det(X\,|\,Y)_S\bigr|^2e^{2\sum_{a\in S}\Theta_a},\]
+ where $S$ runs over the sets of $2N$ columns. In the same way $|\det(X+Yt)|^2/\det t=Z(-\Theta)$.
+\item \emph{Difference to ideal mirrors.} $\det(1+\hat P)\,(\det t)^{1/2}=\det(1-P^2)$. So, with a constant $c$ that does not depend on $d$,
+ \[D:=\operatorname{Re}\ln\det(1-PR_1PR_2)-\ln\det(1-P^2)=\tfrac14\bigl[\ln Z(\Theta)+\ln Z(-\Theta)\bigr]+c .\]
+\item \emph{Negative correlations.} Take the terms of $Z(\Theta)$ as probabilities of the sets $S$, and let $n_a=1$ if $a\in S$ and $0$ otherwise. Let the rows of $B$ be an orthonormal basis of the row space of $(X\,|\,Y)\,e^{\Theta}$, and $K=B^\dagger B$, an orthogonal projection. The probabilities are $|\det B_S|^2$. By Cauchy--Binet, $\bigl\langle e^{\sum_au_an_a}\bigr\rangle=\det\bigl(Be^{u}B^\dagger\bigr)$ for a diagonal matrix $u$. The second derivatives of its logarithm at $u=0$ are
+ \[C_{ab}=\operatorname{Cov}(n_a,n_b)=\delta_{ab}K_{aa}-|K_{ab}|^2 .\]
+ Each $S$ has the same number of columns, so each row of $C$ sums to zero. Hence, for all real vectors $w$ and $\Theta'$,
+ \[w^{\mathsf T}C\,\Theta'=\tfrac12\sum_{a,b}|K_{ab}|^2\,(w_a-w_b)(\Theta'_a-\Theta'_b).\]
+\item \emph{All waves follow one function.} Let $x_j=\kappa_jd$. Then $\sinh x_j\,\sinh2\theta_j=1$ and $\partial\theta_j/\partial d=-v(\theta_j)/d$ with $v=x/(2\sinh x)$. When $\theta$ grows, $x$ falls, and $x/\sinh x$ grows as $x$ falls. So $v$ is an increasing function of $\theta$, the same for all waves, with $v\to0$ for $\theta\to0$. Extend it as an odd function.
+ Then $\partial\Theta/\partial d=-w/d$ with $w_a=v(\Theta_a)$, and $w_a-w_b$ has the sign of $\Theta_a-\Theta_b$.
+\item \emph{Conclusion.} $\partial\ln Z/\partial\Theta_a=2\langle n_a\rangle$, and $\langle n\rangle_{\Theta}-\langle n\rangle_{-\Theta}=2\int_{-1}^{1}C(s\Theta)\,\Theta\,\mathrm ds$, where $C(s\Theta)$ is the covariance in the field $s\Theta$. Therefore
+ \[f_0-f=-\frac{\partial D}{\partial d}=\frac1d\int_{-1}^{1}w^{\mathsf T}C(s\Theta)\,\Theta\,\mathrm ds\ \ge\ 0\]
+ by steps 6 and 7. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Equality]\label{prop:equality}
+At given $\xi$ and $\mathbf q$ and for finitely many waves, $f=f_0$ in the proof of Theorem~\ref{thm:pressure} if and only if $R_1$ is unitary, $R_2=R_1^{-1}$, and $R_1$ commutes with $P$.
+\end{proposition}
+\begin{proof}
+\begin{enumerate}
+\item If the three conditions hold, $PR_1PR_2=P^2$, and $f=f_0$.
+\item Let $R_1$, $R_2$ be unitary and $f=f_0$. The integrand in step~8 is continuous and $\ge0$, so it vanishes also at $s=0$. There $K=\frac14(X\,|\,Y)^\dagger(X\,|\,Y)$, and $K_{ab}=0$ whenever $\Theta_a\ne\Theta_b$.
+\item Columns of $X$ and of $Y$ have fields of opposite sign, so $X^\dagger Y=W^\dagger-W=0$. Then $W^2=1$, which is $R_1R_2=1$. Within the block $X^\dagger X=2+2W$ the elements between different $\theta$ vanish. So $W$ commutes with $\hat P$, and $R_1$ with $P$.
+\item Let $f=f_0$ and let $R_1$ not be unitary. A harmonic function that takes its largest value inside the disk is constant. So each singular value below $1$ may be moved to any point of the unit circle, and $f=f_0$ remains. Do this for all of $R_2$, then for all of $R_1$ but one. The last one may be moved to two different points of the circle. This gives two different unitary $R_1$ with the same unitary $R_2$ and $f=f_0$, which contradicts $R_1R_2=1$. If only $R_2$ is not unitary, exchange the roles. \qedhere
+\end{enumerate}
+\end{proof}
+Two ideal electric mirrors have $R_1=R_2=-1$ in the normalization of Lemma~\ref{lem:contraction}, two ideal magnetic mirrors $R_1=R_2=1$, for both polarizations. The proposition allows more: mirrors that turn the polarization, if the second undoes what the first does.
+
+For repulsion we prove a weaker limit, and we do not know whether its constant is the best one.
+
+\begin{theorem}[Repulsive pressure]\label{thm:repulsion}
+Under (H1)--(H4), at every distance, temperature and lateral position of the bodies,
+\begin{equation}
+ -p(d)\ \le\ k_{\mathrm B}T\sum_n{}^{'}\int_{\mathcal B}\!\frac{\mathrm d^2q}{(2\pi)^2}\sum_j\frac{2\kappa_j}{e^{\kappa_jd}+1}\,,
+ \label{eq:repulsion}
+\end{equation}
+the repulsive pressure between an ideal electric and an ideal magnetic mirror at the distance $d/2$. In vacuum at $T=0$ this is $14$ times the pressure $\pi^2\hbar c/(240\,d^4)$ of Casimir.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Define $\hat P$, $W$, $X$, $Y$, $t$ as in Theorem~\ref{thm:pressure}, now for any contractions $R_1$, $R_2$. Then $W$ is a contraction, and $\operatorname{Re}\ln\det(1-PR_1PR_2)=\ln\det(1+\hat P)+\operatorname{Re}\ln\det(Xt+Y)+c$.
+\item $\partial\operatorname{Re}\ln\det(Xt+Y)/\partial t_j=\operatorname{Re}G_{jj}$ with $G=(Xt+Y)^{-1}X$. We show $\operatorname{Re}\langle y,Gy\rangle\ge0$ for every vector $y$. Let $g=Gy$, that is $X(y-tg)=Yg$. With $X=1+W$ and $Y=1-W$ this reads $W(g+y-tg)=g-(y-tg)$.
+\item Since $\|W\|\le1$, $\|g-(y-tg)\|\le\|g+(y-tg)\|$, so $\operatorname{Re}\langle g,y-tg\rangle\ge0$ and $\operatorname{Re}\langle g,y\rangle\ge\langle g,tg\rangle\ge0$.
+\item $t_j=\tanh(\kappa_jd/2)$ grows with $d$. So $f\ge\frac{\partial}{\partial d}\ln\det(1+\hat P)=-\sum_j2\kappa_j/(e^{\kappa_jd}+1)$.
+\item At $T=0$ in vacuum the sum is the pressure of an electric and a magnetic mirror at $d/2$, that is $\frac78\cdot2^4=14$ times Casimir's value. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Bodies uniform along the gap]\label{prop:uniform}
+Under (H1)--(H4), if both bodies are uniform in the directions along the gap,
+\begin{equation}
+ -p(d)\ \le\ k_{\mathrm B}T\sum_n{}^{'}\int_{\mathcal B}\!\frac{\mathrm d^2q}{(2\pi)^2}\sum_j\frac{2\kappa_j}{e^{2\kappa_jd}+1}\,,
+ \label{eq:uniform}
+\end{equation}
+the repulsive pressure between an ideal electric and an ideal magnetic mirror at the same distance, in vacuum at $T=0$ equal to $\frac78$ of Casimir's value.
+\end{proposition}
+\begin{proof}
+$R_1$ and $R_2$ do not connect different $\mathbf G$. In the $2\times2$ block of the two polarizations $P=e^{-\kappa d}$ is a number. If $\mu_1,\mu_2$ are the eigenvalues of $R_1R_2$ in this block, $|\mu_i|\le1$, the block adds $\sum_i\ln(1-\mu_ie^{-2\kappa d})$ to the logarithm of the determinant.
+With $z=\mu_ie^{-2\kappa d}$ its derivative with respect to $d$ is $2\kappa\operatorname{Re}\frac{z}{1-z}\ge-2\kappa\frac{|z|}{1+|z|}\ge-\frac{2\kappa}{e^{2\kappa d}+1}$.
+\end{proof}
+
+\begin{corollary}[Vacuum values as a limit in fluids]\label{cor:fluid}
+Let (H1)--(H4) hold, and let $\varepsilon\mu\ge\varepsilon_0\mu_0$ at every $i\xi$, $\xi>0$. This holds for a nonmagnetic fluid with $\varepsilon(i\xi)\ge\varepsilon_0$, which the Kramers--Kronig relation gives for every passive fluid whose permittivity tends to $\varepsilon_0$ at high frequency. Then the limits \eqref{eq:energy}, \eqref{eq:pressure} and \eqref{eq:repulsion} also hold with the $\kappa_j$ of vacuum, and so does \eqref{eq:uniform} if both bodies are uniform along the gap.
+\end{corollary}
+\begin{proof}
+Each limit has the form \eqref{eq:measure} with a function $g$ of one sign. The integral over $\kappa$ from $\kappa_0$ falls in size when $\kappa_0$ grows, and $\kappa_0$ is smallest in vacuum.
+\end{proof}
+
+\begin{corollary}[Numbers]\label{cor:numbers}
+Let the gap be empty. At $T=0$,
+\[-\frac{\pi^2\hbar c}{720\,d^3}\le\mathcal F\le\frac78\,\frac{\pi^2\hbar c}{720\,d^3},\qquad -14\,\frac{\pi^2\hbar c}{240\,d^4}\le p\le\frac{\pi^2\hbar c}{240\,d^4}.\]
+The upper limit of $p$ is $13.0$~Pa at $d=100$~nm. At distances large against $\hbar c/(k_{\mathrm B}T)$ the upper limits for the attraction become $-\mathcal F\le\zeta(3)k_{\mathrm B}T/(8\pi d^2)$ and $p\le\zeta(3)k_{\mathrm B}T/(4\pi d^3)$, up to exponentially small terms. Both polarizations count here; the limit of $p$ is twice the unit $\zeta(3)k_{\mathrm B}T/(8\pi d^3)$ of \cite[eq.~1 with $n=0$]{HenkelJoulain2005}, the value of one polarization.
+\end{corollary}
+\begin{proof}
+Insert \eqref{eq:measure} into \eqref{eq:energy}, \eqref{eq:pressure} and \eqref{eq:repulsion}. At $T=0$, $k_{\mathrm B}T\sum'_n$ becomes $\frac{\hbar}{2\pi}\int_0^\infty\mathrm d\xi$; at large distance only $n=0$ remains.
+\end{proof}
+
+\noindent\textbf{What is not claimed.} For the repulsive pressure we do not know the best constant. The value of an electric and a magnetic mirror at the \emph{same} distance is not a limit wave by wave:
+let both mirrors exchange two waves, $R_1=-R_2=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$. Then
+\[\det(1-PR_1PR_2)=\bigl(1+e^{-(\kappa_1+\kappa_2)d}\bigr)^2,\qquad -f=\frac{2(\kappa_1+\kappa_2)}{e^{(\kappa_1+\kappa_2)d}+1}.\]
+For $\kappa_1\to0$ this approaches the sum in \eqref{eq:repulsion}, and it exceeds the sum in \eqref{eq:uniform} by a factor that grows without limit with $\kappa_2d$. Contractions alone do not give \eqref{eq:uniform} even after the sum over all waves: exchange waves with $\kappa_jd<1$ in pairs, and leave all others as between an electric and a magnetic mirror. (At one Bloch vector there are such pairs only if the period is large enough compared with $d$.) The function $x/(e^{2x}+1)$ is concave for $x<1$, so each exchange of two different $\kappa_j$ raises the repulsive pressure. Whether the reflection operators of real bodies can do this is open.
+In a fluid the theorems concern the interaction \eqref{eq:scatt} only, not forces from dissolved ions, double layers or the layering of molecules.
+
+\medskip
+\noindent\textbf{Other wave fields.} The proofs of Theorems~\ref{thm:energy}, \ref{thm:pressure} and~\ref{thm:repulsion} and of Proposition~\ref{prop:equality} use three facts only: each wave in the gap decays as $e^{\pm\kappa_jz}$ with $\kappa_j>0$; its two field amplitudes on a plane obey $h=\pm Y_0e$ with a positive diagonal $Y_0$; and the bodies are passive, $\operatorname{Re}\langle e,h\rangle\ge0$.
+So these four results hold for the fluctuation forces of every linear wave field with these properties for which \eqref{eq:scatt} holds, the response is real in time, and the sums over the waves converge. An example is sound in a uniform fluid without viscosity, where $e$ is the pressure, $h$ the normal velocity into the body and $Y_0=\kappa/(\rho\xi)$ with the density $\rho$ of the fluid.
+Proposition~\ref{prop:uniform} needs a fourth fact: all waves with the same $\mathbf k$ have the same $\kappa_j$, as the two polarizations of light have. Without it the proposition is false. Let a field have two components with $\kappa_1^2=k^2+\xi^2/c^2$ and $\kappa_2^2=\kappa_1^2+m^2$, and let uniform bodies exchange them as above. At $T=0$ and $md=\frac12$ the repulsive pressure is then $1.0007$ times the right side of \eqref{eq:uniform}.
+
+\section{Limit by the density of electrons}\label{sec:density}
+
+In this section the gap is empty, and (H2) is replaced by another hypothesis.
+
+\begin{enumerate}
+\item[(H5)] \emph{Sum rule.} In macroscopic electrodynamics body $i$ answers a vector potential $\mathbf A$ with the current $-K_i(\xi)\mathbf A$. Here $K_i(\xi)$ is a Hermitian operator, as holds with time-reversal symmetry, and $K_i(\xi)\le D_i$, multiplication by $\sum_s n_sq_s^2/m_s$ summed over electrons and nuclei with their macroscopic densities $n_s(x)$. $K_i$ acts within body $i$, and $D_i$ is bounded.
+ At each $\xi>0$ the operators $\nabla\times\nabla\times{}+\xi^2/c^2+\mu_0K_i$ are bounded below by a positive number, so that they have bounded inverses.
+\end{enumerate}
+(H5) does not follow from causality and passivity. It does not cover a local permeability below $\mu_0$, for which $K_i$ grows without limit at short wavelengths; there the response of real matter is nonlocal. Its inequality is the sum rule for the oscillator strengths: $D_i-K_i$ is the response of the paramagnetic current, which is a positive operator at imaginary frequency in equilibrium.
+
+\begin{theorem}[Density of charges]\label{thm:density}
+Let (H1), (H4) and (H5) hold and let $K_2(\xi)\ge0$ at every $\xi>0$, which excludes a paramagnetic response of body~2. Then $\mathcal F(d)$ is not below the interaction free energy of two loss-free plasmas with $K_i$ replaced by $D_i$, nor below that of two half-spaces filled with plasma of the largest values of $D_1$ and $D_2$.
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item Let $M_0=\nabla\times\nabla\times{}+\xi^2/c^2$, $M_i=M_0+\mu_0K_i$ and $M_{12}=M_0+\mu_0K_1+\mu_0K_2$. At each $\xi$ and $\mathbf q$ the logarithm in \eqref{eq:scatt} is $\ln\det M_{12}-\ln\det M_1-\ln\det M_2+\ln\det M_0$, understood through the convergent determinant in \eqref{eq:scatt}.
+\item Raise $K_1$ by $\delta K_1\ge0$. The term changes \cite{LifshitzPitaevskii1980,KennethKlich2006} by $\mu_0\Tr\bigl[(M_{12}^{-1}-M_1^{-1})\,\delta K_1\bigr]$. Because $K_2\ge0$, $M_{12}\ge M_1$, and $M_1$ is bounded below by a positive number, so $M_{12}^{-1}\le M_1^{-1}$ and the change is $\le0$.
+\item Use step~2 along the straight path from $K_1$ to $D_1$. Then exchange the roles: $D_1\ge0$, so raising $K_2$ to $D_2$ lowers the energy again. Finally raise $D_1$ and $D_2$ to their largest values in the full half-spaces. \qedhere
+\end{enumerate}
+\end{proof}
+\begin{corollary}[Filled textures]\label{cor:filled}
+Let (H1) and (H4) hold, let the gap be empty, and let both bodies be local and not magnetic: $\mu=\mu_0$, and at every $i\xi$, $\xi>0$, the relative permittivities $\varepsilon_1(x)$, $\varepsilon_2(x)$ are real symmetric tensors $\ge1$. If $\varepsilon_i(x)\le\varepsilon_i'(x)$ at every point, the interaction free energy of the bodies with $\varepsilon_i'$ is not higher.
+In particular, a body with a textured surface never binds more strongly than the flat body in which the texture is filled up to the edge of the gap with a material whose permittivity is nowhere smaller, and which is uniform or has the common period.
+\end{corollary}
+\begin{proof}
+Here $\mu_0K_i=(\varepsilon_i-1)\,\xi^2/c^2\ge0$. Use step~2 of the theorem along the straight path from $\varepsilon_1$ to $\varepsilon_1'$, then with the bodies exchanged.
+\end{proof}
+The condition $\varepsilon_i\ge1$ does not follow from (H2) alone. By the Kramers--Kronig relation it holds for every passive material whose permittivity tends to $\varepsilon_0$ at high frequency.
+Without $\varepsilon_i\ge1$ and $\mu=\mu_0$ for both bodies the corollary is false: next to a magnetic body, more dielectric material can weaken the attraction.
+
+\medskip
+All electrons count in Theorem~\ref{thm:density}, those of the inner shells included. The theorem and the corollary concern the energy, not the pressure. Macroscopic electrodynamics requires distances large against the atomic spacing.
+
+
+\section{How close do real bodies come?}\label{sec:matter}
+
+We now compare real materials with the limits. The \emph{share} of the limit is the attractive pressure divided by the pressure of two ideal mirrors at the same distance and temperature, and in the same fluid if there is one. One divided by the share is the factor by which any other material or structure could at most increase the pressure.
+
+\medskip
+\noindent\textbf{Flat surfaces.} We evaluate Lifshitz's formula with the full sum over frequencies at 300~K. Appendix~\ref{app:numbers} lists all constants and numerical rules. The permittivities at imaginary frequency are taken from fits to optical data: gold with six oscillators for the bound electrons, a plasma frequency of $8.9$~eV and a relaxation energy of $0.0357$~eV \cite{Decca2007}, silicon \cite{Pirozhenko2008}, and silica and ethanol \cite{vanZwol2010}. For gold it is debated whether the losses of the free electrons enter in equilibrium; measurements between 0.16 and 4.8~$\mu$m favour a description without them \cite{Decca2007,Bimonte2021}. We give both. The limits hold in either case.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+ & 10 nm & 100 nm & 200 nm & 600 nm & 1 $\mu$m\\
+\midrule
+gold, free electrons without loss & 0.119 & 0.470 & 0.627 & 0.833 & 0.894\\
+gold, with loss & 0.119 & 0.461 & 0.605 & 0.753 & 0.754\\
+silicon & 0.087 & 0.270 & 0.293 & 0.305 & 0.309\\
+silica & 0.023 & 0.050 & 0.056 & 0.072 & 0.086\\
+gold with loss, in ethanol & 0.086 & 0.442 & 0.590 & 0.724 & 0.706\\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\caption{Attractive pressure between two equal flat half-spaces at 300~K as a share of the limit \eqref{eq:pressure}, calculated.}
+\label{tab:flat}
+\end{table}
+
+Table~\ref{tab:flat} and Figure~\ref{fig:flat} show the result. At 10~nm gold reaches about 12 percent of the limit, so at most a factor of 8.4 is left. At 100, 200 and 600~nm the factor is at most 2.2, 1.7 and 1.4, with or without loss. Between silicon surfaces the share stays near 30 percent from 200~nm on: a better reflector could attract at most 3.5 times as strongly.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.86\textwidth]{figures/fig_flat.pdf}
+\caption{Attractive pressure between flat surfaces at 300~K as a share of the limit. Lines: calculated. Circles: pressures between gold surfaces from measurements with a sphere above a plate \cite{Decca2007}; bars: half-width of the 95~percent confidence interval of the authors for the difference between theory and experiment.}
+\label{fig:flat}
+\end{figure}
+
+\medskip
+\noindent\textbf{Measurements on gold.} Decca and coworkers measured the force gradient between a gold-coated sphere and a gold-coated plate and converted it into the pressure between two plates by Derjaguin's approximation \cite{Derjaguin1934}. All 17 pressures that they list, for distances from 162 to 746~nm, lie below the limit \cite{Decca2007}. The share grows from $0.587\pm0.011$ at 162~nm to $0.628\pm0.010$ at 200~nm and $0.838\pm0.039$ at 600~nm. The ranges are those of the authors, at 95 percent, for the difference between theory and experiment; they are wider than the error of the measurement alone. So at 200~nm no other material and no structure can attract more than about $1.6$ times as strongly as gold does.
+
+A later experiment measured the force itself, at 295~K and up to 8~$\mu$m \cite{Bimonte2021}. For a sphere of radius $R\gg d$ the force is $2\pi R$ times the energy per area, so it tests the limit of the energy. The measured force contains the static attraction between patches of different surface potential, which the authors estimate but do not subtract. The forces printed in that paper give shares of $0.71$ at 200.6~nm and $0.88$ at 600~nm, or $0.69$ and $0.83$ without the estimated part of the patches.
+At 2.2~$\mu$m the measured force, $51.7\pm0.9$~fN (median and random error at 95 percent), is \emph{larger} than the limit of 46.5~fN. This does not contradict the theorem. The authors estimate the part of the patches as 5.6~fN at this distance (their Figure~4). Without it 46.1~fN are left, 99 percent of the limit. The total error of the experiment is 1.8~fN, the sum of the random part and of a systematic part of 0.9~fN, which follows from Eq.~82 and Table~1 of \cite{Bimonte2021}. So the point can neither support nor contradict the limit.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.86\textwidth]{figures/fig_structured.pdf}
+\caption{Attractive pressure for surfaces with grooves at 300~K as a share of the limit. Lines: calculated from Maxwell's equations, gold with loss, silicon as in Appendix~\ref{app:numbers}. Symbols: measured above two gold gratings \cite{Intravaia2013}, averages over intervals of the distance, with the scatter of the points as bars; circles: period 250~nm, ridges 90~nm wide and 216~nm high, as in the calculation; squares: 300, 116 and 214~nm.}
+\label{fig:structured}
+\end{figure}
+
+\medskip
+\noindent\textbf{Structured surfaces.} For gratings we solve Maxwell's equations at imaginary frequencies with plane waves along the surface and exact solutions across each layer, and sum over all waves and frequencies. Figure~\ref{fig:structured} shows four examples. Gold with grooves 160~nm wide attracts a flat gold plate with 34 percent of the limit at 200~nm, against 60 percent for a flat surface. No structure that we calculated exceeds flat gold: over all four structures and seven distances from 100~nm to 1~$\mu$m, the pressure is at most 0.80 times and the energy at most 0.85 times that between flat gold surfaces. Between two gratings the pressure depends on their lateral position: at 100~nm the share is 0.21 with ridge above ridge and 0.15 with ridge above groove.
+
+Intravaia and coworkers measured pressures above such gold gratings \cite{Intravaia2013}. We read all 755 points of their Figures 2b and 2c from the vector graphics of the printed article. All lie below the limit. Averages over intervals of the distance reach at most 41 percent of it, near 430~nm. For the sample that we calculated, the measured averages lie about 12 to 14 percent below our values between 170 and 300~nm, and farther below at larger distances. The authors report a similar gap to their own calculation at large distances and leave its cause open; our calculation does not explain it either.
+
+\medskip
+\noindent\textbf{Repulsion.} Chiral metamaterials have been proposed as a way to repulsion \cite{Zhao2009}. We recomputed the case of two equal chiral half-spaces of that paper (their Eqs.~4 to 7 with $\omega_\kappa=0.7\,\omega_R$, $T=0$). The model supplies energy at some real frequencies, so it is not a passive material. At imaginary frequencies its response has a positive Hermitian part, and this is all that the proofs use. The pressure changes its sign near $d=0.0595\,c/\omega_R$; they give $0.0586$. At smaller distances the bodies repel each other, but only weakly: at the distances that we sampled the largest repulsive pressure is about $10^{-4}$ of Casimir's value. With the chirality raised to $0.94\,\omega_R$ it becomes $1.5\cdot10^{-3}$. The limit of Proposition~\ref{prop:uniform} is $0.875$.
+
+\medskip
+\noindent\textbf{The limit by the density of electrons.} At short distances the energy limit of Theorem~\ref{thm:density} is lower than that of ideal mirrors (Table~\ref{tab:density}). We express the free energy per area by the effective Hamaker constant $A_{\mathrm H}=12\pi d^2\,|\mathcal F|$. At 3~nm gold reaches 26 percent of the electron limit and 6 percent of the mirror limit, silicon 38 and 4 percent. All electrons count in this limit, also those of the inner shells, which hardly take part in the attraction. The permittivities used here obey the sum rule on which the theorem rests (Appendix~\ref{app:numbers}).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{$d=3$ nm} & \multicolumn{3}{c}{$d=10$ nm}\\
+ & real & electron limit & mirrors & real & electron limit & mirrors\\
+\midrule
+gold & 3.3 & 12.9 & 54.5 & 2.5 & 8.1 & 16.3\\
+silicon & 2.4 & 6.2 & 54.5 & 1.8 & 4.6 & 16.3\\
+silica & 0.7 & 6.0 & 54.5 & 0.5 & 4.5 & 16.3\\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\caption{Effective Hamaker constants at 300~K in units of $10^{-19}$~J, calculated: the real material (gold without loss), the limit of Theorem~\ref{thm:density} with all electrons of the material (the nuclei add less than 0.03 percent to the squared plasma frequency), and two ideal mirrors. The percentages in the text are those of the unrounded values.}
+\label{tab:density}
+\end{table}
+
+\medskip
+\noindent\textbf{Checks.} The flat program gives Casimir's energy and pressure, the ratio $\frac78$ and the limit of high temperature to six digits or more, and the published theory for gold \cite{Decca2007} within 0.5 percent. For flat surfaces the grating program agrees with it within 0.1 percent. For a silicon grating above gold it gives pressures about 1.4 to 4 percent above those of Lambrecht and Marachevsky \cite{LambrechtMarachevsky2008}, if their width of 196~nm is that of the ridges; a second method that treats the walls of the grooves in another way converges to our values. The shares of the pressure for gratings change by at most 0.0006 between 16 and 24 orders of waves.
+We also tested the theorems on random gratings with full Maxwell fields at single frequencies, among them magnetic, chiral and nonreciprocal ones. In 16\,000 pairs of bodies (Appendix~\ref{app:numbers}), each at three distances and four lateral positions, the attraction reached at most 96 percent of the limits \eqref{eq:energy} and \eqref{eq:pressure}. Bodies that supply energy exceeded them, as they should.
+
+
+\section{Scope and open questions}\label{sec:scope}
+
+\noindent\textbf{What the limits need.}
+\begin{enumerate}[label=(\roman*),nosep]
+\item \emph{A flat gap.} A plane layer of vacuum or of a uniform fluid must separate the bodies. Bodies that interlock, like the teeth of two gears, are not covered. For smooth curved surfaces, such as a sphere near a plate, the limits apply only approximately, through the usual approximation that treats the surfaces as locally flat \cite{Derjaguin1934}.
+\item \emph{Extended bodies.} Energy and pressure are taken per area of a period cell. Bodies without a common period are covered only where the limit of periodic ones exists. The area is that of the gap, not that of the shadow of a body. Per area of its own shadow a sparse or thin body can attract more strongly than an ideal mirror, because the field also passes beside it; at zero temperature two parallel ideally conducting wires do so as soon as the gap between them is wider than about 11 times their radius, as one calculates from eq.~VI.18 of \cite{Rahi2009}. For a single finite plate the theorems give no exact limit. If the plate is much wider than the gap, they apply approximately, apart from the contribution of its edges.
+\item \emph{Equilibrium.} Bodies and field have one temperature. Bodies that are pumped, carry a driven current or have different temperatures are not covered.
+\item \emph{The theory of Lifshitz in its scattering form.} It treats the bodies as media that respond linearly. It does not describe chemical bonds, the overlap of electron clouds at contact, or forces from ions, double layers and the layering of molecules in a fluid. Static charges and patches of different surface potential also attract; they are not fluctuation forces, and in experiments they must be subtracted before a comparison.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Other fields.} Theorems~\ref{thm:energy}, \ref{thm:pressure} and \ref{thm:repulsion} are not special to electromagnetism. They hold for the fluctuation forces of every linear wave field that has the properties named at the end of Section~\ref{sec:limits} and obeys the scattering formula \eqref{eq:scatt}, for example of sound in a fluid without viscosity. Proposition~\ref{prop:uniform} needs in addition that all waves with the same wave vector along the gap decay equally fast, as the two polarizations of light do.
+
+\medskip
+\noindent\textbf{Open Question 1.} What is the largest repulsive pressure? At $T=0$ in vacuum the best constant lies between $\frac78$ and $14$ times Casimir's value. A few waves that are exchanged by the bodies can exceed the lower number. We do not know whether real bodies can use this.
+
+\noindent\textbf{Open Question 2.} Does the limit by the density of electrons hold for the pressure as well?
+
+\noindent\textbf{Open Question 3.} Is there a sharp limit for bodies that interlock, in terms of their smallest distance?
+
+\appendix
+\section{Constants, rules and data for Section~\ref{sec:matter}}\label{app:numbers}
+
+This appendix lists what is needed to repeat the calculations. We write $\xi_n=2\pi nk_{\mathrm B}T/\hbar$, and $s$ runs over the points of a Gauss--Legendre rule on $(0,1)$. Constants of nature are the CODATA values. Pressures are analytic derivatives of the energy, and the limit in every share is \eqref{eq:pressure}, summed as for flat surfaces.
+
+\medskip
+\noindent\textbf{Materials.} With the numbers of Table~\ref{tab:oscillators},
+\begin{gather*}
+\varepsilon_{\text{gold}}=1+\frac{\omega_p^2}{\xi^2+\gamma\xi}+\sum_j\frac{f_j}{\omega_j^2+\xi^2+g_j\xi},\\
+\varepsilon_{\text{silicon}}=1.035+\frac{10.835}{1+\xi^2/\omega_0^2},\qquad
+\varepsilon_{\text{silica, ethanol}}=1+\sum_j\frac{C_j}{1+\xi^2/\omega_j^2}
+\end{gather*}
+at the frequency $i\xi$, with $\hbar\omega_p=8.9$~eV, $\hbar\gamma=0.0357$~eV and $\omega_0=6.6\cdot10^{15}$~rad/s. ``Without loss'' means $\gamma=0$; the six oscillators stay as they are. All materials have $\mu=1$. The formulas are used at every $\xi_n$ with $n\ge1$, the first at 0.16~eV, also above the range of the optical data.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{ccc@{\qquad}cc@{\qquad}cc}
+\toprule
+\multicolumn{3}{c}{gold \cite{Decca2007}} & \multicolumn{2}{c}{silica (set 1) \cite{vanZwol2010}} & \multicolumn{2}{c}{ethanol \cite{vanZwol2010}}\\
+$\omega_j$ & $g_j$ & $f_j$ & $C_j$ & $\omega_j$ & $C_j$ & $\omega_j$\\
+\midrule
+3.05 & 0.75 & 7.091 & 0.784 & 0.0411 & 0.957 & 0.00162\\
+4.15 & 1.85 & 41.46 & 0.203 & 0.112 & 1.62 & 0.00432\\
+5.4 & 1.0 & 2.700 & 0.417 & 0.112 & 0.140 & 0.112\\
+8.5 & 7.0 & 154.7 & 0.393 & 0.111 & 0.126 & 6.87\\
+13.5 & 6.0 & 44.55 & 0.0501 & 14.5 & 0.416 & 15.2\\
+21.5 & 9.0 & 309.6 & 0.820 & 17.0 & 0.244 & 15.6\\
+ & & & 0.217 & 8.14 & 0.0710 & 43.8\\
+ & & & 0.0550 & 91.6 & &\\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\caption{Oscillators. Frequencies $\omega_j$ and widths $g_j$ in eV (divided by $\hbar$), $f_j$ in eV$^2$ (divided by $\hbar^2$).}
+\label{tab:oscillators}
+\end{table}
+
+\medskip
+\noindent\textbf{Static term.} The term $n=0$ has the weight $\frac12$ and uses static values. For waves with the magnetic field parallel to the surface (TM) the reflection coefficient of this field is $1$ for gold and $(\varepsilon-\varepsilon_{\mathrm m})/(\varepsilon+\varepsilon_{\mathrm m})$ for the other materials, with the static values $\varepsilon=11.87$ for silicon, $3.9$ for silica (the source gives 3.9 to 4.1) and $\varepsilon_{\mathrm m}=24.8$ for ethanol. The oscillators serve only for $n\ge1$; with $\xi=0$ they would give 4.57 for ethanol. For the other polarization (TE) it is $0$, except for gold without loss, where it is $(k-\sqrt{k^2+\omega_p^2/c^2})/(k+\sqrt{k^2+\omega_p^2/c^2})$ at the wave number $k$. The limit counts both polarizations as fully reflected at every $n$, also at $n=0$.
+
+\medskip
+\noindent\textbf{Flat surfaces.} At each $\xi_n$ the integral over $x=2\kappa d$ starts at $x_n=2d\sqrt{\varepsilon_{\mathrm m}}\,\xi_n/c$ and uses 120 points $x=x_n+6s^2/(1-s)$. The terms $n=1$ to $64$ are added one by one. Higher ones are added in blocks with 8 points each, up to $2d\xi_n/c=60$. For Table~\ref{tab:density} we use the densities 19\,300, 2329 and 2200~kg/m$^3$, atomic masses of 196.967, 28.085 and 60.083~u per formula unit, and 79, 14 and 30 electrons per formula unit of gold, silicon and silica. The plasma energies are then 80.2, 31.0 and 30.2~eV. The nuclei are left out; they would raise the squares of these energies by less than 0.03 percent.
+Hypothesis (H5) requires $(\varepsilon-1)\xi^2$ to stay below the square of the plasma frequency of all electrons. For gold and silica it stays below 10 and 80 percent of it. The constant 1.035 of silicon breaks this rule at high frequency. For Table~\ref{tab:density} we therefore replace the part 0.035 by $0.035/(1+\xi^2/\Omega^2)$ with $\hbar\Omega=147.3$~eV, so that the sum of all strengths just stays below the value of the 14 electrons. This lowers the energy by 0.1 percent at 3~nm and by 0.01 percent at 10~nm.
+
+\medskip
+\noindent\textbf{Gratings.} The ridges are rectangular and stand on a half-space of their own material; the grooves are empty. Period, width and height of the ridges are 250, 90 and 216~nm (grooved gold with loss, as all gold in this paragraph), 400, 204 and 1070~nm (silicon) and 250, 125 and 200~nm (each of the two gold gratings, with parallel grooves; ridge over ridge, or shifted by half a period). Distances are measured from the tops of the ridges. The flat pair of Table~\ref{tab:gratings} is calculated with the period 250~nm. In each layer the fields are sums of the plane waves $k_x+2\pi m/p$ with $|m|\le N$. The matrix of $\varepsilon$ is that of its Fourier coefficients for the field components along the walls, and the inverse of the matrix of $1/\varepsilon$ for the component across them. The dependence on the depth is exact.
+We sum over $\xi_n\le7c/d_1$. On half the Brillouin zone $k_x$ has $9d_2/p$ points (rounded), but at least 6, in the middle of equal intervals; $k_y$ has 22 points $2s^2/((1-s)d_1)$. Here $d_1$ and $d_2$ are the smallest and largest distance of a group; the four groups are 100 to 200, 300 to 400, 600 and 1000~nm.
+
+For $n=0$ and gold on both sides, TE waves are not reflected, and the TM waves are those of a potential that vanishes on the metal, so that flat gold reflects it with the factor $-1$, on both sides. Above the ridges it is a sum of $e^{ikx\pm\kappa z}$ with $k=k_x+2\pi m/p$, $|m|\le N$ and $\kappa^2=k^2+k_y^2$. In a groove of width $g$ and depth $h$ it is a sum over $\nu=1,\dots,N$ of $\sin(\nu\pi u/g)\sinh(q_\nu(z+h))$ with $q_\nu^2=(\nu\pi/g)^2+k_y^2$, where $u$ is the distance from one wall and $z=0$ at the tops. There the potential is continuous, and so is its derivative by $z$ across the opening. A small frequency cannot replace this solution: at fixed $N$ the grating then acts like a flat surface as $\xi\to0$, and the error falls only slowly with $N$. For the silicon trenches and the gold opposite, $n=0$ is taken at $\xi=10^{-5}c/p$ with the formulas for $\varepsilon$; ten times more or less changes the shares by less than $10^{-5}$.
+
+Printed values have $N=24$. Between $N=16$ and $N=24$ the shares of the pressure change by at most 0.0006 and those of the energy by at most 0.0006. With 1.6 times as many points both for $k_x$ and for $k_y$ the shares of the pressure change by at most 0.0002 and those of the energy by at most 0.0022. The differences between the orders fall like $1/N$, so the printed values may still be too high by about 0.001. Table~\ref{tab:gratings} gives the calculated values of Figure~\ref{fig:structured}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+distance in nm & 100 & 150 & 200 & 300 & 400 & 600 & 1000\\
+\midrule
+grooved gold, flat gold & 0.221 & 0.286 & 0.338 & 0.417 & 0.473 & 0.543 & 0.603\\
+silicon trenches, flat gold & 0.191 & 0.217 & 0.234 & 0.255 & 0.268 & 0.283 & 0.301\\
+two gold gratings, ridge over ridge & 0.214 & 0.258 & 0.299 & 0.368 & 0.421 & 0.492 & 0.559\\
+two gold gratings, ridge over groove & 0.153 & 0.226 & 0.284 & 0.365 & 0.420 & 0.492 & 0.559\\
+flat gold, flat gold & 0.461 & 0.546 & 0.605 & 0.677 & 0.717 & 0.753 & 0.754\\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\caption{Attractive pressure at 300~K as a share of the limit, gold with loss, all rows calculated with the program for gratings. The finite number of orders may leave the values for gratings too high by about 0.001.}
+\label{tab:gratings}
+\end{table}
+
+The comparison with Lambrecht and Marachevsky \cite{LambrechtMarachevsky2008} is for $T=0$, silicon ridges 196~nm wide and 980~nm high with period 400~nm, above flat gold with $\varepsilon=1+\omega_p^2/\xi^2$ and $\hbar\omega_p=9$~eV. They give force gradients, $2\pi R$ times the pressure, of 160.8, 56.4 and 24.6~pN/$\mu$m for a sphere of radius 50~$\mu$m at 150, 200 and 250~nm. Our values, with 24 points for $\xi$ of the same form as those for $k_y$ and $N=5$ to $10$, are about 1.4 to 4 percent higher. We do not know the cause.
+
+\medskip
+\noindent\textbf{Measured pressures above gratings.} The centres of the markers in the vector graphics of \cite{Intravaia2013} were converted with the long tick marks of the axes, 359 points for the first sample and 396 for the second. Each pressure was divided by the limit at 300~K. Table~\ref{tab:measured} gives the averages of Figure~\ref{fig:structured}. The axis of the pressure is logarithmic and cannot show points at or below zero, so averages at large distances are too high; we stop at 600~nm.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+from (nm) & 160 & 180 & 200 & 230 & 260 & 300 & 350 & 400 & 450 & 500\\
+to (nm) & 180 & 200 & 230 & 260 & 300 & 350 & 400 & 450 & 500 & 600\\
+\midrule
+period 250 nm & 0.273(6) & 0.288(5) & 0.309(7) & 0.329(6) & 0.347(6) & 0.362(8) & 0.374(9) & 0.370(17) & 0.355(21) & 0.332(52)\\
+period 300 nm & 0.281(7) & 0.296(6) & 0.319(7) & 0.340(6) & 0.363(6) & 0.386(9) & 0.401(7) & 0.409(11) & 0.408(16) & 0.409(29)\\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\caption{Measured pressures above two gold gratings \cite{Intravaia2013} as a share of the limit: averages over 9 to 51 points. In parentheses the standard deviation of the points (root of the mean square deviation from the average) in units of the last digit.}
+\label{tab:measured}
+\end{table}
+
+\noindent\textbf{Force on a sphere.} For \cite{Bimonte2021} we use $R=149.7~\mu$m and 295.25~K. The attraction between patches, 714, 80 and 5.6~fN at 200.6~nm, 600~nm and 2.2~$\mu$m, was read from the curve in their Figure~4. Their formula for large distances, $\pi\zeta(3)R\varepsilon_0V^2\ell^2/(2d^3)$ with $V=12$~mV and patches of the size $\ell=250$~nm, agrees with the curve at 7 and 8~$\mu$m; at 2.2~$\mu$m it would give only 2.1~fN.
+
+\medskip
+\noindent\textbf{Chiral half-spaces.} With $\Delta=\xi^2+\omega_R^2+0.05\,\omega_R\xi$ the model of \cite{Zhao2009} is
+\[
+\varepsilon=1+\frac{\omega_R^2}{\Delta},\qquad \mu=1+10^{-3}-10^{-3}\,\frac{\xi^2}{\Delta},\qquad
+\mathbf D=\varepsilon_0\varepsilon\mathbf E+\frac{\omega_\kappa\xi}{c\Delta}\mathbf H,\qquad \mathbf B=\mu_0\mu\mathbf H-\frac{\omega_\kappa\xi}{c\Delta}\mathbf E .
+\]
+Both bodies have the same handedness. We use 60 points for $\xi$ and 60 for the wave number, both of the form $2s^2/(1-s)$ in units of $c/d$ and $1/d$, at the distances 0.01, 0.03, 0.057, 0.0586, 0.0595, 0.061, 0.1, 0.3, 1, 3 and 10 in units of $c/\omega_R$. The repulsive pressures in Section~\ref{sec:matter} are the largest at these distances, found at 0.03 for $\omega_\kappa=0.7\,\omega_R$ and at 0.1 for $0.94\,\omega_R$.
+
+\medskip
+\noindent\textbf{Random gratings.} Lengths are in units of the period. Each body has one to three layers with thicknesses $10^{u}$, where $u$ is uniform in $(-1.5,0)$, on a half-space. Each layer is cut at two random places into three strips. A strip is empty with probability 0.4, the half-space with probability 0.3; otherwise it has a random material. There are 3200 pairs of each of five kinds, with $\varepsilon=1+10^u$, $u\in(-1,4)$, and $\mu=1+10^u$, $u\in(-1,3)$: dielectric; magnetic, half of them with $\varepsilon=1$; chiral with a coupling of up to $0.99\sqrt{\varepsilon\mu}$ in place of $\omega_\kappa\xi/\Delta$ above; with an added antisymmetric part of $\varepsilon$ of random direction and size; and general ones, in which $\mathbf D$ and $\mathbf B$ depend on $\mathbf E$ and $\mathbf H$ through a random matrix with positive Hermitian part. The coupling and all exponents $u$ are uniform in their ranges. The antisymmetric part belongs to a vector with normal components times $10^u$, $u\in(0,4)$. The general matrix is $aa^{\mathsf T}+10^{v}(b-b^{\mathsf T})+0.01\,I$, where $I$ is the unit matrix, $a$ and $b$ are $6\times6$ matrices with normal entries, $a$ is multiplied by $10^u$ with $u\in(-1,2)$, and $v$ is uniform in $(0,3)$.
+Each pair is tested at one random frequency $\xi=10^{u}c$, $u\in(-1.3,1)$, and one random pair $(k_x,k_y)$ with $|k_x|<\pi$ and $0.01<k_y<4$, with five waves along $x$ ($N=2$), at the distances 0.01, 0.05 and 0.2 and at four random lateral positions. The contribution to energy and pressure is compared with that of ideal mirrors for the same ten waves.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Lifshitz1956} E. M. Lifshitz, The theory of molecular attractive forces between solids, \emph{Sov. Phys. JETP} \textbf{2}, 73 (1956).
+\bibitem{DLP1961} I. E. Dzyaloshinskii, E. M. Lifshitz, L. P. Pitaevskii, The general theory of van der Waals forces, \emph{Adv. Phys.} \textbf{10}, 165 (1961). \href{https://doi.org/10.1080/00018736100101281}{doi:10.1080/00018736100101281}
+\bibitem{Casimir1948} H. B. G. Casimir, On the attraction between two perfectly conducting plates, \emph{Proc. K. Ned. Akad. Wet.} \textbf{51}, 793 (1948).
+\bibitem{Boyer1974} T. H. Boyer, Van der Waals forces and zero-point energy for dielectric and permeable materials, \emph{Phys. Rev. A} \textbf{9}, 2078 (1974). \href{https://doi.org/10.1103/PhysRevA.9.2078}{doi:10.1103/PhysRevA.9.2078}
+\bibitem{Kenneth2002} O. Kenneth, I. Klich, A. Mann, M. Revzen, Repulsive Casimir forces, \emph{Phys. Rev. Lett.} \textbf{89}, 033001 (2002). \href{https://doi.org/10.1103/PhysRevLett.89.033001}{doi:10.1103/PhysRevLett.89.033001}
+\bibitem{Intravaia2013} F. Intravaia, S. Koev, I. W. Jung, A. A. Talin, P. S. Davids, R. S. Decca, V. A. Aksyuk, D. A. R. Dalvit, D. L\'opez, Strong Casimir force reduction through metallic surface nanostructuring, \emph{Nat. Commun.} \textbf{4}, 2515 (2013). \href{https://doi.org/10.1038/ncomms3515}{doi:10.1038/ncomms3515}
+\bibitem{Zhao2009} R. Zhao, J. Zhou, Th. Koschny, E. N. Economou, C. M. Soukoulis, Repulsive Casimir force in chiral metamaterials, \emph{Phys. Rev. Lett.} \textbf{103}, 103602 (2009). \href{https://doi.org/10.1103/PhysRevLett.103.103602}{doi:10.1103/PhysRevLett.103.103602}
+\bibitem{GelbwaserKlimovsky2022} D. Gelbwaser-Klimovsky, N. Graham, M. Kardar, M. Kr\"uger, Equilibrium forces on nonreciprocal materials, \emph{Phys. Rev. B} \textbf{106}, 115106 (2022). \href{https://doi.org/10.1103/PhysRevB.106.115106}{doi:10.1103/PhysRevB.106.115106}
+\bibitem{Grushin2026} A. G. Grushin, Quantum-geometric bounds on Casimir repulsion, \href{https://arxiv.org/abs/2608.18347}{arXiv:2608.18347} (2026).
+\bibitem{Lambrecht1997} A. Lambrecht, M.-T. Jaekel, S. Reynaud, The Casimir force for passive mirrors, \emph{Phys. Lett. A} \textbf{225}, 188 (1997). \href{https://doi.org/10.1016/S0375-9601(96)00885-7}{doi:10.1016/S0375-9601(96)00885-7}
+\bibitem{HenkelJoulain2005} C. Henkel, K. Joulain, Casimir force between designed materials: What is possible and what not, \emph{Europhys. Lett.} \textbf{72}, 929 (2005). \href{https://doi.org/10.1209/epl/i2005-10344-3}{doi:10.1209/epl/i2005-10344-3}
+\bibitem{Venkataram2020} P. S. Venkataram, S. Molesky, P. Chao, A. W. Rodriguez, Fundamental limits to attractive and repulsive Casimir-Polder forces, \emph{Phys. Rev. A} \textbf{101}, 052115 (2020). \href{https://doi.org/10.1103/PhysRevA.101.052115}{doi:10.1103/PhysRevA.101.052115}
+\bibitem{Strekha2024} B. Strekha, M. Kr\"uger, A. W. Rodriguez, Trace expressions and associated limits for equilibrium Casimir torque, \emph{Phys. Rev. A} \textbf{109}, 012813 (2024). \href{https://doi.org/10.1103/PhysRevA.109.012813}{doi:10.1103/PhysRevA.109.012813}
+\bibitem{KennethKlich2006} O. Kenneth, I. Klich, Opposites attract: A theorem about the Casimir force, \emph{Phys. Rev. Lett.} \textbf{97}, 160401 (2006). \href{https://doi.org/10.1103/PhysRevLett.97.160401}{doi:10.1103/PhysRevLett.97.160401}
+\bibitem{LifshitzPitaevskii1980} E. M. Lifshitz, L. P. Pitaevskii, \emph{Statistical Physics, Part 2} (Pergamon, Oxford, 1980), \S80.
+\bibitem{MoazzamiGudarzi2022} M. Moazzami Gudarzi, S. H. Aboutalebi, Mapping the binding energy of layered crystals to macroscopic observables, \emph{Adv. Sci.} \textbf{9}, 2204001 (2022). \href{https://doi.org/10.1002/advs.202204001}{doi:10.1002/advs.202204001}
+\bibitem{LambrechtMaiaNeto2006} A. Lambrecht, P. A. Maia Neto, S. Reynaud, The Casimir effect within scattering theory, \emph{New J. Phys.} \textbf{8}, 243 (2006). \href{https://doi.org/10.1088/1367-2630/8/10/243}{doi:10.1088/1367-2630/8/10/243}
+\bibitem{Rahi2009} S. J. Rahi, T. Emig, N. Graham, R. L. Jaffe, M. Kardar, Scattering theory approach to electrodynamic Casimir forces, \emph{Phys. Rev. D} \textbf{80}, 085021 (2009). \href{https://doi.org/10.1103/PhysRevD.80.085021}{doi:10.1103/PhysRevD.80.085021}
+\bibitem{Decca2007} R. S. Decca, D. L\'opez, E. Fischbach, G. L. Klimchitskaya, D. E. Krause, V. M. Mostepanenko, Novel constraints on light elementary particles and extra-dimensional physics from the Casimir effect, \emph{Eur. Phys. J. C} \textbf{51}, 963 (2007). \href{https://doi.org/10.1140/epjc/s10052-007-0346-z}{doi:10.1140/epjc/s10052-007-0346-z}
+\bibitem{Pirozhenko2008} I. Pirozhenko, A. Lambrecht, Influence of slab thickness on the Casimir force, \emph{Phys. Rev. A} \textbf{77}, 013811 (2008). \href{https://doi.org/10.1103/PhysRevA.77.013811}{doi:10.1103/PhysRevA.77.013811}
+\bibitem{vanZwol2010} P. J. van Zwol, G. Palasantzas, Repulsive Casimir forces between solid materials with high-refractive-index intervening liquids, \emph{Phys. Rev. A} \textbf{81}, 062502 (2010). \href{https://doi.org/10.1103/PhysRevA.81.062502}{doi:10.1103/PhysRevA.81.062502}
+\bibitem{Bimonte2021} G. Bimonte, B. Spreng, P. A. Maia Neto, G.-L. Ingold, G. L. Klimchitskaya, V. M. Mostepanenko, R. S. Decca, Measurement of the Casimir force between 0.2 and 8~$\mu$m: Experimental procedures and comparison with theory, \emph{Universe} \textbf{7}, 93 (2021). \href{https://doi.org/10.3390/universe7040093}{doi:10.3390/universe7040093}
+\bibitem{Derjaguin1934} B. Derjaguin, Untersuchungen \"uber die Reibung und Adh\"asion, IV, \emph{Kolloid-Z.} \textbf{69}, 155 (1934). \href{https://doi.org/10.1007/BF01433225}{doi:10.1007/BF01433225}
+\bibitem{LambrechtMarachevsky2008} A. Lambrecht, V. N. Marachevsky, Casimir interaction of dielectric gratings, \emph{Phys. Rev. Lett.} \textbf{101}, 160403 (2008). \href{https://doi.org/10.1103/PhysRevLett.101.160403}{doi:10.1103/PhysRevLett.101.160403}
+
+\end{thebibliography}
+
+\end{document}
