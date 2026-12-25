@@ -1,13 +1,14 @@
 <!-- LIVE-LINKS-START -->
-**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-25-000158](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000158&version=1).**
 
 The formalized main theorems are proved, given cited theorems from the literature and a short step of this paper's own proof (inputs and scope exceptions listed below; zero custom Lean axioms).
 
 | Check | What it tells the reader | Result |
 |---|---|---|
 | Lean 4 | every step of the proofs is correct | passed |
-| nanoda | a second proof checker, written independently, agrees with Lean | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
 | Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 25, 2026 |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_casimir-attraction-limit/
 <!-- LIVE-LINKS-END -->
