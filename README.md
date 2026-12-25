@@ -18,6 +18,8 @@ The main theorems are checked with `lake comparator` using `nanoda` 0.4.32. The 
 
 Theorem numbers as in version 2 of the paper.
 
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000158&version=1
+
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_casimir-attraction-limit/
 
 ## Contents
