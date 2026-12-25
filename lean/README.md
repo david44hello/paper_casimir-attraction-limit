@@ -1,23 +1,11 @@
-<!-- LIVE-LINKS-START -->
-**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
-
-The formalized main theorems are proved, given cited theorems from the literature and a short step of this paper's own proof (inputs and scope exceptions listed below; zero custom Lean axioms).
-
-| Check | What it tells the reader | Result |
-|---|---|---|
-| Lean 4 | every step of the proofs is correct | passed |
-| nanoda | a second proof checker, written independently, agrees with Lean | passed |
-| Comparator | the theorems that are proved are exactly the ones we state | passed |
-
-Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_casimir-attraction-limit/
-<!-- LIVE-LINKS-END -->
-
 # No Passive Material or Surface Texture Beats Perfect Mirrors for Casimir Attraction Across a Flat Gap: Lean 4 proofs
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_casimir-attraction-limit).
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_casimir-attraction-limit/
 
+<!-- LIVE-LINKS-START -->
+<!-- LIVE-LINKS-END -->
 
 Checked with lake comparator and nanoda.
 
@@ -27,7 +15,7 @@ Theorem numbers as in version 1 of the paper.
 
 **One result of others is a hypothesis**, only in Theorem 4.1 and Corollary 4.2: the formula of Lifshitz and Pitaevskii for the change of the free energy (`ChangeFormula`), in the form for bounded response operators that the paper uses.
 
-**Other hypotheses.** The scattering formula is the definition of the free energy. A body is given by its reflection operator, whose matrix elements are measurable functions of the frequency and the Bloch vector. A fluid in the gap has `ε, μ > 0` at every imaginary frequency, `εμ` is measurable and above a positive constant at high frequency, and `εμξ² → 0` for `ξ → 0`. For temperatures above zero the integral over the Bloch vectors has a limit for the frequency going to zero, at every distance. Theorem 4.1 assumes the sum rule, `K₂ ≥ 0` and the bounds of (H5), as in the paper. Lemma 2.1 starts from the energy that passes the plane at the edge of the gap, and in a second form from Maxwell's equations, for body 1, for continuously differentiable fields `E`, `H` that vanish far below the gap, with `E`, `H`, `D`, `B` square integrable. In Section 4 the operator `∇×∇× + ξ²/c²` enters by three properties (`FreeOperator`). `theorem_4_1` and `corollary_4_2` are stated for responses for which the scattering formula converges. `theorem_4_1_scattering` and `corollary_4_2_scattering` are stated for the free energy of passive bodies, and they have the identity of step 1 of the proof of Theorem 4.1 as a hypothesis (`Represents`).
+**Other hypotheses.** The scattering formula is the definition of the free energy. A body is given by its reflection operator, whose matrix elements are measurable functions of the frequency and the Bloch vector `q`. The Bloch vectors run over one fixed fundamental domain of the reciprocal lattice, for example the Brillouin zone. That the reflection operators at `q` and at `q + G` agree after the change of labels of the waves, as they do for real bodies, is not a hypothesis. Without it the free energy and the pressure can depend on the chosen domain. The theorems hold for each fixed choice, the same for all bodies that are compared. A fluid in the gap has `ε, μ > 0` at every imaginary frequency, `εμ` is measurable and above a positive constant at high frequency, and `εμξ² → 0` for `ξ → 0`. For temperatures above zero the integral over the Bloch vectors has a limit for the frequency going to zero, at every distance. Theorem 4.1 assumes the sum rule, `K₂ ≥ 0` and the bounds of (H5), as in the paper. Lemma 2.1 starts from the energy that passes the plane at the edge of the gap. A second form starts from Maxwell's equations, for body 1 and for one solution at a time, with continuously differentiable fields `E`, `H` that vanish far below the gap, and `E`, `H`, `D`, `B` square integrable. It bounds the reflected amplitudes of this solution. It does not give the property of the reflection operator, because it is not proved that every incoming amplitude has a solution. In Section 4 the operator `∇×∇× + ξ²/c²` enters by three properties (`FreeOperator`). `theorem_4_1` and `corollary_4_2` are stated for responses for which the scattering formula converges. `theorem_4_1_scattering` and `corollary_4_2_scattering` are stated for the free energy of passive bodies, and they have the hypothesis `Represents`: the logarithm in the scattering formula equals the function `Λ` of the responses to which `ChangeFormula` applies. The paper writes `Λ` with four determinants (step 1 of the proof of Theorem 4.1). They do not occur in Lean.
 
 **Not in Lean.** Section 5 and the appendix (real materials, measurements and gratings), and the points in the last section of [WHAT_TO_READ.md](WHAT_TO_READ.md).
 

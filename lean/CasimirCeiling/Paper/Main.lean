@@ -27,17 +27,17 @@ variable (C : Constants) {F : Fluid} {L : Period} {T d : ℝ}
 
 /-- **Lemma 2.1.** At every `ξ > 0` and every Bloch vector the reflection operator of a body that supplies no energy
 is a contraction. That the body supplies no energy is the field `passive` of `Body`, on the plane that bounds the gap.
-`lemma_2_1_maxwell` starts from Maxwell's equations. -/
+`lemma_2_1_maxwell` is the bound for one solution of Maxwell's equations. -/
 theorem lemma_2_1 (B : Body F L) {ξ : ℝ} (hξ : 0 < ξ) (q : Plane) (a : Amp L.Wave) : ‖B.refl ξ q a‖ ≤ ‖a‖ :=
   norm_refl_le B hξ q a
 
-/-- **Lemma 2.1, from (H2) and Maxwell's equations.** `S` is a bounded period cell of the countable lattice `Γ` of
-periods, and `ξ > 0`. `E`, `H`, `D`, `B` solve Maxwell's equations at the frequency `iξ` in body 1, `z < 0`, in the
-sense of `MaxwellSolution`: `E` and `H` are continuously differentiable Bloch waves that vanish for `z → -∞`, and all
-four fields are square integrable. The body supplies no energy, `Re ∫ (E*·D + H*·B) ≥ 0`. The waves in the gap have
-the tangential fields `u_j`, orthonormal over the cell, and positive admittances `Y_j`. If on the plane `z = 0` the
-tangential fields are those of incoming waves with the amplitudes `a` and reflected waves with the amplitudes `b`,
-`e = ∑ Y_j^{-1/2} (a_j + b_j) u_j` and `h = ∑ Y_j^{1/2} (a_j - b_j) u_j`, then `‖b‖ ≤ ‖a‖`. -/
+/-- **Lemma 2.1 for one solution of Maxwell's equations, with (H2).** `S` is a bounded period cell of the countable
+lattice `Γ` of periods, and `ξ > 0`. `E`, `H`, `D`, `B` solve Maxwell's equations at the frequency `iξ` in body 1, `z
+< 0`, in the sense of `MaxwellSolution`: `E` and `H` are continuously differentiable Bloch waves that vanish for `z →
+-∞`, and all four fields are square integrable. The body supplies no energy, `Re ∫ (E*·D + H*·B) ≥ 0`. The waves in
+the gap have the tangential fields `u_j`, orthonormal over the cell, and positive admittances `Y_j`. If on the plane
+`z = 0` the tangential fields are those of incoming waves with the amplitudes `a` and reflected waves with the
+amplitudes `b`, `e = ∑ Y_j^{-1/2} (a_j + b_j) u_j` and `h = ∑ Y_j^{1/2} (a_j - b_j) u_j`, then `‖b‖ ≤ ‖a‖`. -/
 theorem lemma_2_1_maxwell {Γ : AddSubgroup Plane} [Countable Γ] {S : Set Plane}
     (hS : IsAddFundamentalDomain Γ S volume) (hb : Bornology.IsBounded S) {ξ : ℝ} (hξ : 0 < ξ) {φ : Γ → ℂ}
     {E H D B : VectorField} (hM : MaxwellSolution Γ S ξ φ E H D B) (hP : 0 ≤ bodyWork S E H D B)

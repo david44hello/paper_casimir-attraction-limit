@@ -90,11 +90,14 @@ def Fluid.admittance (F : Fluid) (ξ : ℝ) (k : Plane) : Pol → ℝ
   | .TE => F.decay ξ k / (F.μ ξ * ξ)
   | .TM => F.ε ξ * ξ / F.decay ξ k
 
-/-- The common period of the two bodies along the gap, by its reciprocal lattice and a Brillouin zone. -/
+/-- The common period of the two bodies along the gap, by its reciprocal lattice and one fixed zone. -/
 structure Period where
   /-- a basis of the reciprocal lattice -/
   basis : Module.Basis (Fin 2) ℝ Plane
-  /-- the Brillouin zone, or any other fundamental domain of the reciprocal lattice -/
+  /-- One fixed fundamental domain of the reciprocal lattice, for example the Brillouin zone. All integrals over
+  the Bloch vector run over this set. It is not asked that the reflection operators at `q` and at `q + G` agree
+  after the change of labels of the waves, as they do for real bodies. Without this the free energy and the
+  pressure can depend on the choice of the set. The theorems hold for each choice. -/
   zone : Set Plane
   isFundamental : IsAddFundamentalDomain (Submodule.span ℤ (Set.range basis)) zone volume
 
@@ -126,7 +129,9 @@ def Period.admittance (L : Period) (F : Fluid) (ξ : ℝ) (q : Plane) (j : L.Wav
   F.admittance ξ (q + (j.1 : Plane)) j.2
 
 /-- One body in the scattering formula, with (H2) as the passivity on the plane that bounds the gap.
-`lemma_2_1_maxwell` derives this passivity from Maxwell's equations and the work done on the body. `refl ξ q` maps the
+This passivity is a hypothesis on the reflection operator. `lemma_2_1_maxwell` bounds the reflected amplitudes of one
+solution of Maxwell's equations at a time. It does not derive the passivity, which would need a solution for every
+incoming amplitude. `refl ξ q` maps the
 amplitudes `a = Y₀^{1/2} e_in` of the waves that fall on the body to the amplitudes `b = Y₀^{1/2} e_refl` of the
 reflected waves. The tangential fields on the plane that bounds the gap are `e = Y₀^{-1/2} (a + b)` and `h = Y₀^{1/2}
 (a - b)`. The body supplies no energy: `Re ⟨e, h⟩ ≥ 0`. In each term the factors `Y₀^{±1/2}` cancel, so the sum
@@ -359,10 +364,11 @@ def above (d : ℝ) : Set Space := {x | d < x.2}
 
 /-- The published input of Theorem 4.1 (Lifshitz and Pitaevskii, Statistical Physics, Part 2, § 80, quoted by Kenneth
 and Klich, Phys. Rev. Lett. 97, 160401 (2006), eq. 12), at one frequency, one Bloch vector and the distance `d > 0`.
-`Λ K₁ K₂` is the logarithm in the scattering formula as a function of the responses of body 1 in `z < 0` and of body 2
-in `z > d`, `ln det M₁₂ - ln det M₁ - ln det M₂ + ln det M₀`. The operators are bounded below by positive numbers, as
+`Λ` is a real function of the responses of body 1 in `z < 0` and of body 2 in `z > d`. In the paper it is the
+logarithm in the scattering formula, written as `ln det M₁₂ - ln det M₁ - ln det M₂ + ln det M₀`. These determinants
+do not occur here: the hypothesis says only how `Λ` changes. The operators are bounded below by positive numbers, as
 in (H5). When the response `K` of one body is raised along a straight path by `δ ≥ 0`, and `K'` is the response of the
-other body, the logarithm changes at the rate `μ₀ Tr [(M₁₂⁻¹ - M⁻¹) δ]`, and this trace converges. -/
+other body, `Λ` changes at the rate `μ₀ Tr [(M₁₂⁻¹ - M⁻¹) δ]`, and this trace converges. -/
 def ChangeFormula (M : FreeOperator L cell c) (μ₀ ξ : ℝ) (q : Plane) (d : ℝ) {I : Type*}
     (b : HilbertBasis I ℂ (Field cell))
     (Λ : (Field cell →L[ℂ] Field cell) → (Field cell →L[ℂ] Field cell) → ℝ) : Prop :=
@@ -392,9 +398,10 @@ def responseEnergy (C : Constants) (L : Period)
     (K₁ K₂ : ℝ → Plane → Field cell →L[ℂ] Field cell) (T : ℝ) : ℝ :=
   C.thermalSum T (limUnder (𝓝[>] 0) (responseMean L Λ K₁ K₂)) (responseMean L Λ K₁ K₂)
 
-/-- (H4) in terms of the responses: at every `ξ > 0` and `q` the logarithm `ln |det (1 - P R₁ P R₂)|` for the
-reflection operators of the two bodies is `Λ K₁ K₂`. This is the identity
-`ln det M₁₂ - ln det M₁ - ln det M₂ + ln det M₀ = ln det (1 - P R₁ P R₂)` of the scattering theory. -/
+/-- (H4) in terms of the responses, as a hypothesis: at every `ξ > 0` and `q` the logarithm `ln |det (1 - P R₁ P R₂)|`
+for the reflection operators of the two bodies equals `Λ K₁ K₂`, the value of the given function `Λ`. In the paper `Λ`
+is `ln det M₁₂ - ln det M₁ - ln det M₂ + ln det M₀`, and this equality is step 1 of the proof of Theorem 4.1. The four
+determinants are not defined here. That they exist and give `Λ` is the reading of the paper. -/
 def Represents {F : Fluid} {L : Period} (B₁ B₂ : Body F L) (d : ℝ)
     (Λ : ℝ → Plane → (Field cell →L[ℂ] Field cell) → (Field cell →L[ℂ] Field cell) → ℝ)
     (K₁ K₂ : ℝ → Plane → Field cell →L[ℂ] Field cell) : Prop :=
